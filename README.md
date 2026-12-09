@@ -121,3 +121,7 @@ Abre a app, na página **Entrevistas**, e escolhe uma das tuas candidaturas.
 ```
 
 Ordena as vagas já analisadas pelo A3 (regras em `config/ranking.toml`), atribui-lhes as categorias A, B e C, pede ao LLM uma explicação de cada recomendação e escreve o relatório em `data/reports/`. Com `--no-explain`, não usa o LLM.
+
+## Licença
+
+Licença MIT (ver `LICENSE`). Podes usar, alterar e partilhar o código, desde que mantenhas o aviso de autoria. A fonte Inter, em `app/static/`, tem a sua própria licença (`InterLICENSE.txt`).
