@@ -1,5 +1,5 @@
 # A3 — Job Intelligence
 
-Analisa em detalhe cada vaga (requisitos, tecnologias, condições, salário anunciado ou estimado) e cruza-a com o MASTER PROFILE: requisitos cumpridos, parcialmente cumpridos e não cumpridos, e competências transferíveis. Atribui uma pontuação de compatibilidade de 0 a 100, justificada e sem inflacionar.
+Analyses each job in detail (requirements, technologies, conditions, salary in the ad) and compares it with the MASTER PROFILE: requirements met, partly met and not met, and transferable skills. It gives a compatibility score from 0 to 100, justified and not inflated.
 
-Corre a seguir ao A1. Detalhes em `docs/PROJECT_BRIEF.md`.
+It runs after A1. Details in `docs/PROJECT_BRIEF.md`.

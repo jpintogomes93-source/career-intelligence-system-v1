@@ -56,11 +56,11 @@ class FakeGmail:
 
 @pytest.fixture
 def label(monkeypatch):
-    monkeypatch.setenv("GMAIL_LABEL", "Alertas Vagas")
+    monkeypatch.setenv("GMAIL_LABEL", "Job Alerts")
 
 
 def test_reads_only_messages_with_the_label(label):
-    service = FakeGmail([{"id": "INBOX", "name": "INBOX"}, {"id": "Label_7", "name": "Alertas Vagas"}])
+    service = FakeGmail([{"id": "INBOX", "name": "INBOX"}, {"id": "Label_7", "name": "Job Alerts"}])
     emails = gmail.fetch_alert_emails(datetime(2026, 11, 22, tzinfo=UTC), service=service)
     assert service.list_calls[0]["labelIds"] == ["Label_7"]          # only that label
     assert service.list_calls[0]["q"].startswith("after:")
@@ -69,8 +69,8 @@ def test_reads_only_messages_with_the_label(label):
 
 
 def test_label_match_ignores_case_if_needed(label):
-    service = FakeGmail([{"id": "Label_7", "name": "alertas vagas"}])
-    assert gmail.find_label_id(service, "Alertas Vagas") == "Label_7"
+    service = FakeGmail([{"id": "Label_7", "name": "job alerts"}])
+    assert gmail.find_label_id(service, "Job Alerts") == "Label_7"
 
 
 def test_missing_label_is_reported(label):

@@ -1,5 +1,5 @@
 # orchestrator
 
-Coordena o pipeline semanal: quando o utilizador o arranca, corre por ordem o A1, o A3, o A2, o A4 e o A5.
+Coordinates the weekly pipeline: when the user starts it, it runs A1, A3, A2, A4 and A5, in that order.
 
-É **código determinístico, não um LLM** (ver decisão D-001 em `docs/DECISIONS.md`).
+It is **deterministic code, not an LLM** (see decision D-001 in `docs/DECISIONS.md`).

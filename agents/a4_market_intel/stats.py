@@ -18,8 +18,8 @@ from agents.a1_job_finder.normalize import normalize_text
 from agents.common.db import PROJECT_ROOT
 
 MARKET_CONFIG_PATH = PROJECT_ROOT / "config" / "market.toml"
-OTHER = "Outras (fora da tecnologia ou por classificar)"
-NOT_STATED = "Não indicada no título"
+OTHER = "Other (not tech, or not classified)"
+NOT_STATED = "Not stated in the title"
 _ANNUAL_SALARY = re.compile(r"^(\d+)(?:\.\d+)?-(\d+)(?:\.\d+)? (EUR|USD|GBP) \((?:annual|ITJobs)", re.IGNORECASE)
 
 
@@ -83,11 +83,11 @@ def compute_stats(conn: sqlite3.Connection, config: dict[str, Any] | None = None
             "duplicate_ads_merged": int((df["ads"] - 1).sum()),
             "jobs_per_source": {k: int(v) for k, v in sources.items()},
             "limitations": [
-                "É uma amostra de anúncios recolhidos, não o número real de vagas no mercado.",
-                "O ITJobs cobre Portugal; o Himalayas e o Working Nomads cobrem vagas remotas, muitas de fora da Europa.",
-                "A área e a senioridade são deduzidas do título do anúncio.",
-                "Só entram nos salários os anúncios com valor anual (no ITJobs a unidade não é indicada e assume-se anual bruto); o valor usado é o meio do intervalo.",
-                "As semanas incompletas não servem para comparar a evolução.",
+                "This is a sample of collected ads, not the real number of jobs in the market.",
+                "ITJobs covers Portugal; Himalayas and Working Nomads cover remote jobs, many outside Europe.",
+                "The area and the seniority are deduced from the job title.",
+                "Salaries include only ads with an annual amount (ITJobs does not state the unit, so annual gross is assumed); the value used is the middle of the range.",
+                "Incomplete weeks should not be used to compare trends.",
             ],
         },
         "categories": _counts(df["category"], len(df), "category"),

@@ -1,5 +1,5 @@
 # profile/raw/
 
-Documentos originais usados para construir o perfil: CV, exportação do LinkedIn, certificados, descrições de funções, etc.
+Original documents used to build the profile: CV, LinkedIn export, certificates, job descriptions, etc.
 
-⚠️ **Conteúdo privado.** Tudo o que estiver nesta pasta (exceto este README) é ignorado pelo Git (ver `.gitignore`), para que dados pessoais nunca sejam publicados.
+⚠️ **Private.** Git ignores everything in this folder (except this README; see `.gitignore`), so personal data is never published.

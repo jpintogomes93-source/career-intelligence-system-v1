@@ -45,7 +45,7 @@ Rules:
 6. Search only for the company. Never put information about a person in a search or a link.
    Do not use or link personal profiles (e.g. LinkedIn) of employees or ex-employees.
 7. At most 8 searches and 5 pages. At most 5 findings per section.
-8. Write in European Portuguese (Portugal), short and concrete.
+8. Write in English, short and concrete.
 """
 
 

@@ -1,5 +1,5 @@
 # A6 — Interview Preparation
 
-Prepara a candidatura e a entrevista para uma vaga concreta: empresa, função, preparação pessoal, entrevistas simuladas e perguntas para o recrutador.
+Prepares the application and the interview for one specific job: company, role, personal preparation, mock interviews and questions for the recruiter.
 
-**Não faz parte do pipeline semanal.** Só é ativado quando o utilizador escolhe uma oportunidade na app. Detalhes em `docs/PROJECT_BRIEF.md`.
+**It is not part of the weekly pipeline.** It only runs when the user picks an opportunity in the app. Details in `docs/PROJECT_BRIEF.md`.

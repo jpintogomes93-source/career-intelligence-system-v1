@@ -5,7 +5,7 @@ Integrated - statistics on the ads A1 collected; the LLM only interprets them:
     .venv\\Scripts\\python.exe -m agents.a4_market_intel.run --no-explain
 
 General - independent web research on any topic about the tech job market:
-    .venv\\Scripts\\python.exe -m agents.a4_market_intel.run --general "salários de IA em Portugal"
+    .venv\\Scripts\\python.exe -m agents.a4_market_intel.run --general "AI salaries in Portugal"
 
 Neither mode uses the MASTER_PROFILE: A4 describes the market, not the user.
 """
@@ -51,7 +51,7 @@ class GeneralReport(BaseModel):
 
 INTEGRATED_SYSTEM = """\
 You are a tech recruitment market analyst. You receive statistics computed by code from a
-sample of job ads. Explain what they show, in European Portuguese (Portugal), concretely.
+sample of job ads. Explain what they show, in English, concretely.
 
 Rules:
 1. Use only the numbers in the input. Never invent or extrapolate numbers.
@@ -62,7 +62,7 @@ Rules:
 
 GENERAL_SYSTEM = """\
 You are a tech recruitment market analyst. Research the topic on the web and write an
-independent report, in European Portuguese (Portugal).
+independent report, in English.
 
 Rules:
 1. Never invent numbers. Every fact needs a source_url. Give the year of each figure.
@@ -129,14 +129,14 @@ def _write_markdown(run_id: int | None, summary: A4Summary) -> Path:
     stats, method = summary.stats, summary.stats["method"]
     now = datetime.now(UTC)
     lines = [f"# Mercado — {now:%Y-%m-%d}", "",
-             f"Amostra: **{method['unique_jobs']} vagas únicas** ({method['tech_jobs']} de tecnologia), publicadas entre "
-             f"{method['period_start']} e {method['period_end']}. Anúncios repetidos juntos: {method['duplicate_ads_merged']}.", ""]
+             f"Sample: **{method['unique_jobs']} unique jobs** ({method['tech_jobs']} in tech), posted between "
+             f"{method['period_start']} and {method['period_end']}. Duplicate ads merged: {method['duplicate_ads_merged']}.", ""]
     lines += [f"- {text}" for text in method["limitations"]]
     if summary.interpretation:
         lines += ["", "## Leitura (escrita pelo LLM)", "", summary.interpretation.summary, ""]
         lines += [f"- **{i.statement}** ({i.kind}) {i.evidence}" for i in summary.interpretation.insights]
-    for title, key in (("Áreas", "categories"), ("Tecnologias (nas vagas de tecnologia)", "technologies"),
-                       ("Senioridade", "seniority"), ("Salários anuais (mediana)", "salaries"), ("Semanas", "weeks")):
+    for title, key in (("Areas", "categories"), ("Technologies (in tech jobs)", "technologies"),
+                       ("Seniority", "seniority"), ("Annual salaries (median)", "salaries"), ("Weeks", "weeks")):
         rows = stats[key][:25]
         if rows:
             lines += ["", f"## {title}", "", "| " + " | ".join(rows[0]) + " |", "|---" * len(rows[0]) + "|"]

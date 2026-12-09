@@ -1,48 +1,50 @@
 # Career Intelligence System
 
-Sistema multiagente de apoio à carreira: seis agentes de IA que procuram vagas, escolhem as que combinam com o teu perfil e te preparam para as entrevistas. Corre no teu computador e usa o Claude através do Claude Code.
+A multi-agent career assistant: six AI agents that search for jobs, pick the ones that fit your profile and prepare you for interviews. It runs on your computer and uses Claude through Claude Code.
 
-Esta é uma **cópia para partilha da versão 1**, sem os dados pessoais do autor. As regras em `config/` são exemplos: ajusta-as ao teu perfil.
+This is a **shareable copy of version 1**, without the author's personal data. The rules in `config/` are examples: adjust them to your profile.
 
-## Começar aqui
+> **Note on scope:** the job sources focus on Portugal (ITJobs) and on remote jobs (Himalayas, Working Nomads). The agents write in English; the mock interview can be in English, Portuguese or Spanish.
 
-1. **Precisas de:** Windows, uma subscrição **Claude Pro** com o [Claude Code](https://claude.com/claude-code) instalado e uma chave da API do ITJobs (gratuita, pedida ao ITJobs).
-2. Prepara o ambiente (secção seguinte).
-3. **Cria o teu perfil:** segue `profile/README.md`. Sem ele, os agentes que usam IA não funcionam.
-4. Ajusta as regras em `config/`:
-   - `prefilter.toml`: que funções e locais passam a triagem;
-   - `ranking.toml`: quanto pesa cada critério e o teu salário;
-   - `target_companies.toml`: as empresas que queres seguir;
-   - `market.toml`: como as vagas são agrupadas por área.
-5. Abre a app com **`run_app.bat`** e carrega no botão para fazer a primeira pesquisa.
-6. Opcional: liga os alertas de vagas do LinkedIn que recebes no Gmail (ver `secrets/README.md` e a D-010 em `docs/DECISIONS.md`).
+## Start here
 
-Para perceber como funciona, lê `docs/ARCHITECTURE.md` e `docs/DECISIONS.md`.
+1. **You need:** Windows, a **Claude Pro** subscription with [Claude Code](https://claude.com/claude-code) installed, and an ITJobs API key (free, requested from ITJobs).
+2. Set up the environment (next section).
+3. **Create your profile:** follow `profile/README.md`. Without it, the agents that use AI do not work.
+4. Adjust the rules in `config/`:
+   - `prefilter.toml`: which roles and locations pass the pre-filter;
+   - `ranking.toml`: how much each criterion counts, and your salary;
+   - `target_companies.toml`: the companies you want to follow;
+   - `market.toml`: how jobs are grouped by area.
+5. Open the app with **`run_app.bat`** and press the button to run your first search.
+6. Optional: connect the LinkedIn job alerts you receive in Gmail (see `secrets/README.md` and D-010 in `docs/DECISIONS.md`).
 
-## Preparar o ambiente (Windows)
+To understand how it works, read `docs/ARCHITECTURE.md` and `docs/DECISIONS.md`.
 
-1. **Instalar o Python 3.13** (uma vez por computador):
+## Set up the environment (Windows)
+
+1. **Install Python 3.13** (once per computer):
    ```powershell
    winget install Python.Python.3.13 --source winget --accept-source-agreements --accept-package-agreements
    ```
-2. **Criar o ambiente virtual** (a pasta `.venv`, onde ficam as bibliotecas deste projeto):
+2. **Create the virtual environment** (the `.venv` folder, where this project's libraries live):
    ```powershell
    python -m venv .venv
    ```
-3. **Instalar as bibliotecas:**
+3. **Install the libraries:**
    ```powershell
    .venv\Scripts\python.exe -m pip install -r requirements.txt
    ```
-4. **Criar a base de dados** (`data/career.db`; pode correr-se várias vezes sem perder dados):
+4. **Create the database** (`data/career.db`; you can run this many times without losing data):
    ```powershell
    .venv\Scripts\python.exe -m agents.common.db
    ```
-5. **Segredos:** copiar o `.env.example` para `.env` e preencher as chaves (o `.env` nunca vai para o Git):
+5. **Secrets:** copy `.env.example` to `.env` and fill in the keys (`.env` never goes to Git):
    ```powershell
    Copy-Item .env.example .env
    ```
 
-## Correr os testes
+## Run the tests
 
 ```powershell
 .venv\Scripts\python.exe -m pytest
@@ -50,78 +52,78 @@ Para perceber como funciona, lê `docs/ARCHITECTURE.md` e `docs/DECISIONS.md`.
 
 ## App
 
-Faz duplo clique em **`run_app.bat`**. A app abre no browser em http://localhost:8501. Lá vês a shortlist, todas as vagas e as candidaturas, importas vagas à mão e podes correr o pipeline. Ver `app/README.md`.
+Double-click **`run_app.bat`**. The app opens in the browser at http://localhost:8501. There you see the shortlist, every job and your applications, import jobs by hand and run the pipeline. See `app/README.md`.
 
-## Pipeline semanal (o mais simples)
+## Weekly pipeline (the simplest way)
 
-Faz duplo clique em **`run_weekly.bat`**, na pasta do projeto, ou corre:
+Double-click **`run_weekly.bat`** in the project folder, or run:
 
 ```powershell
 .venv\Scripts\python.exe -m agents.orchestrator.run_weekly
 ```
 
-Corre por esta ordem o A1 (procurar vagas), o A3 (analisar até 10 vagas), o A2 (investigar até 3 empresas), o A4 (mercado) e o A5 (shortlist). Demora cerca de 20 a 30 minutos.
-- O relatório fica em `data/reports/` e o resumo da execução fica em `logs/`.
-- Para gastar menos do limite da subscrição Pro, analisa menos vagas: `run_weekly.bat --a3-limit 5`.
-- As vagas que o A3 não analisar ficam para a execução seguinte.
+It runs, in this order, A1 (find jobs), A3 (analyse up to 10 jobs), A2 (research up to 3 companies), A4 (market) and A5 (shortlist). It takes about 20 to 30 minutes.
+- The report goes to `data/reports/` and the run summary to `logs/`.
+- To use less of your Pro usage limit, analyse fewer jobs: `run_weekly.bat --a3-limit 5`.
+- Jobs that A3 does not analyse wait for the next run.
 
-Cada agente também pode ser corrido sozinho, como se explica a seguir.
+Each agent can also be run on its own, as explained below.
 
-## Procurar vagas (A1)
+## Find jobs (A1)
 
 ```powershell
 .venv\Scripts\python.exe -m agents.a1_job_finder.run
 ```
 
-O A1 procura as vagas publicadas desde a última execução (na primeira vez, nos últimos 14 dias), grava-as em `data/career.db`, junta as repetidas e faz a triagem pelo perfil. Demora cerca de 2 a 4 minutos.
+A1 searches for jobs posted since the last run (the first time, in the last 14 days), saves them in `data/career.db`, merges duplicates and pre-filters them against your profile. It takes about 2 to 4 minutes.
 
-As regras da triagem estão em `config/prefilter.toml`. Depois de as alterar, aplica-as às vagas já gravadas sem as voltar a procurar:
+The pre-filter rules are in `config/prefilter.toml`. After changing them, apply them to the jobs already saved without searching again:
 
 ```powershell
 .venv\Scripts\python.exe -m agents.a1_job_finder.refilter
 ```
 
-### Alertas do LinkedIn
+### LinkedIn alerts
 
-O A1 lê também os alertas de vagas do LinkedIn que estão na etiqueta do Gmail indicada no `.env` (`GMAIL_LABEL`). A autorização expira ao fim de 7 dias: para a renovar, faz duplo clique em **`authorize_gmail.bat`**. Estas vagas vêm sem o texto do anúncio. Se uma te interessar, abre-a na página **Vagas** da app e cola lá o texto, para ser analisada.
+A1 also reads the LinkedIn job alerts in the Gmail label set in `.env` (`GMAIL_LABEL`). The authorisation expires after 7 days: to renew it, double-click **`authorize_gmail.bat`**. These jobs come without the text of the ad. If one interests you, open it on the **Jobs** page of the app and paste the text there, so it can be analysed.
 
-## Analisar vagas (A3)
+## Analyse jobs (A3)
 
 ```powershell
 .venv\Scripts\python.exe -m agents.a3_job_intel.run --limit 5
 ```
 
-Analisa com o LLM as vagas que passaram a triagem, começando pelas melhores. Usa o Claude Code com a subscrição Pro (ver D-009 em `docs/DECISIONS.md`) e conta para o limite de uso da subscrição. Cada vaga leva cerca de 1 minuto. Se o limite for atingido, o A3 para sem erro e continua na próxima execução.
+Uses the LLM to analyse the jobs that passed the pre-filter, best first. It uses Claude Code with the Pro subscription (see D-009 in `docs/DECISIONS.md`) and counts towards the subscription's usage limit. Each job takes about 1 minute. If the limit is reached, A3 stops without an error and carries on in the next run.
 
-## Investigar empresas (A2)
+## Research companies (A2)
 
 ```powershell
 .venv\Scripts\python.exe -m agents.a2_company_intel.run --limit 2
 ```
 
-Pesquisa na web as empresas das tuas candidaturas e das melhores vagas. Cada relatório serve durante 60 dias.
+Researches on the web the companies of your applications and of the best jobs. Each report is reused for 60 days.
 
-## Analisar o mercado (A4)
+## Analyse the market (A4)
 
 ```powershell
 .venv\Scripts\python.exe -m agents.a4_market_intel.run
-.venv\Scripts\python.exe -m agents.a4_market_intel.run --general "salários de IA em Portugal"
+.venv\Scripts\python.exe -m agents.a4_market_intel.run --general "AI salaries in Portugal"
 ```
 
-O primeiro comando analisa as vagas recolhidas pelo A1. O segundo pesquisa um tema na web.
+The first command analyses the jobs collected by A1. The second researches a topic on the web.
 
-## Preparar entrevistas (A6)
+## Prepare interviews (A6)
 
-Abre a app, na página **Entrevistas**, e escolhe uma das tuas candidaturas.
+Open the app, go to the **Interviews** page and pick one of your applications.
 
-## Criar a shortlist (A5)
+## Build the shortlist (A5)
 
 ```powershell
 .venv\Scripts\python.exe -m agents.a5_matchmaker.run
 ```
 
-Ordena as vagas já analisadas pelo A3 (regras em `config/ranking.toml`), atribui-lhes as categorias A, B e C, pede ao LLM uma explicação de cada recomendação e escreve o relatório em `data/reports/`. Com `--no-explain`, não usa o LLM.
+Ranks the jobs already analysed by A3 (rules in `config/ranking.toml`), gives them the categories A, B and C, asks the LLM to explain each recommendation and writes the report to `data/reports/`. With `--no-explain`, it does not use the LLM.
 
-## Licença
+## Licence
 
-Licença MIT (ver `LICENSE`). Podes usar, alterar e partilhar o código, desde que mantenhas o aviso de autoria. A fonte Inter, em `app/static/`, tem a sua própria licença (`InterLICENSE.txt`).
+MIT licence (see `LICENSE`). You can use, change and share the code, as long as you keep the copyright notice. The Inter font in `app/static/` has its own licence (`InterLICENSE.txt`).

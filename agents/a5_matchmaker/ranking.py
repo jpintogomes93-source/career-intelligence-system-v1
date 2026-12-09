@@ -90,16 +90,16 @@ def salary_points(text: str | None, config: dict[str, Any]) -> tuple[float, str]
     points = salary["points"]
     found = annual_eur_range(text)
     if found is None:
-        note = "salário desconhecido" if not text else f"salário não comparável ({text})"
+        note = "salary unknown" if not text else f"salary not comparable ({text})"
         return points["unknown"], note
     top = found[1]
     if top >= salary["target_max"]:
         return points["at_or_above_target_max"], f"{found[0]}–{top} € ≥ objetivo"
     if top >= salary["target_min"]:
-        return points["at_or_above_target_min"], f"{found[0]}–{top} € dentro do objetivo"
+        return points["at_or_above_target_min"], f"{found[0]}–{top} € within target"
     if top >= salary["minimum"]:
-        return points["at_or_above_minimum"], f"{found[0]}–{top} € abaixo do objetivo"
-    return points["below_minimum"], f"{found[0]}–{top} € abaixo do mínimo"
+        return points["at_or_above_minimum"], f"{found[0]}–{top} € below target"
+    return points["below_minimum"], f"{found[0]}–{top} € below minimum"
 
 
 # ------------------------------------------------------------------ formula

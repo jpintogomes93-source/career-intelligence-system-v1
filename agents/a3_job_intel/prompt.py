@@ -24,7 +24,7 @@ Rules:
 4. Use the profile's own criteria: the role levels in section 8, the search criteria in
    section 13 (location, work mode, languages, salary, seniority, contract types) and the
    availability date (section 2). A job that breaks a criterion goes in red_flags.
-5. Write every free-text field in European Portuguese (Portugal), short and concrete.
+5. Write every free-text field in English, short and concrete.
 6. compatibility_score (0-100) measures how well the candidate fits THIS job today, not how
    attractive the job is:
    - 85-100: almost all mandatory requirements met with proven experience

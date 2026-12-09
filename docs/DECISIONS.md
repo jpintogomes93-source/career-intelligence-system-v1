@@ -1,212 +1,208 @@
-# Registo de decisões
+# Decision log
 
-Cada decisão técnica importante fica registada aqui, para mais tarde se perceber **o que** se decidiu e **porquê**.
+Every important technical decision is recorded here, so that later it is clear **what** was decided and **why**.
 
-Formato de cada entrada: número, data, contexto, decisão, motivo e consequências. As entradas novas vão para o fim do ficheiro.
-
----
-
-## D-001 — Orchestrator determinístico em vez de agente LLM
-
-- **Data:** 2026-11-16
-- **Estado:** Aceite
-
-**Contexto**
-O sistema precisa de um componente que arranque o pipeline todas as segundas-feiras e coordene os agentes: A1 → (A2, A3, A4 em paralelo) → A5. Esse coordenador podia ser um agente LLM, que decide em cada momento o que fazer, ou código normal com uma sequência fixa.
-
-**Decisão**
-O orchestrator é **código determinístico**, ou seja, um programa que faz sempre os mesmos passos pela mesma ordem. Não é um LLM.
-
-**Motivo**
-- A ordem do pipeline é fixa e conhecida à partida. Não há nenhuma decisão a tomar que precise de "raciocínio".
-- Com as mesmas entradas, faz sempre o mesmo. Isto torna o sistema previsível e reprodutível.
-- É mais fácil de testar e de depurar: quando algo falha, sabe-se exatamente em que passo.
-- Não gasta tokens nem dinheiro em API só para coordenar.
-- Elimina o risco de alucinação no controlo do fluxo, por exemplo saltar um agente ou correr pela ordem errada.
-- O LLM fica reservado para onde acrescenta valor: dentro dos agentes (análise de vagas, empresas, mercado, entrevistas).
-
-**Consequências**
-- Para alterar o fluxo é preciso alterar o código do orchestrator. O fluxo não se adapta sozinho.
-- Os erros de cada agente têm de ser tratados explicitamente no código (tentar de novo, saltar, registar em `logs/`).
+Format of each entry: number, date, context, decision, reason and consequences. New entries go at the end of the file.
 
 ---
 
-## D-002 — MASTER_PROFILE.md versionado no repositório privado
+## D-001 — Deterministic orchestrator instead of an LLM agent
 
-- **Data:** 2026-11-17
-- **Estado:** Aceite
+- **Date:** 2026-11-16
+- **Status:** Accepted
 
-**Contexto**
-O `profile/MASTER_PROFILE.md` (v1.0, validado pelo utilizador na Fase 2) contém dados pessoais e salariais. A regra geral do projeto é não pôr dados pessoais no Git: `profile/raw/`, `data/` e `logs/` estão excluídos no `.gitignore`. Era preciso decidir se o MASTER_PROFILE segue a mesma regra ou se fica versionado.
+**Context**
+The system needs a component that starts the pipeline and coordinates the agents. At first the plan was A1 → (A2, A3, A4 in parallel) → A5; D-012 later made it sequential. This coordinator could be an LLM agent, deciding at each moment what to do, or ordinary code with a fixed sequence.
 
-**Decisão**
-O `profile/MASTER_PROFILE.md` **fica versionado** no repositório (ou seja, guardado no Git, com histórico de alterações). Isto só é aceitável porque o repositório é **privado**.
+**Decision**
+The orchestrator is **deterministic code**: a program that always does the same steps in the same order. It is not an LLM.
 
-**Motivo**
-- É a referência principal de todos os agentes. Faz parte do "código-fonte" do sistema, não é um dado gerado.
-- Vai evoluir (novas versões, correções). Com o Git fica o histórico de cada alteração e é possível voltar a uma versão anterior.
-- Fica com cópia de segurança no repositório remoto e disponível noutro computador.
-- Os documentos originais (`profile/raw/`) continuam fora do Git: o perfil é um resumo validado, não os ficheiros brutos.
+**Reason**
+- The order of the pipeline is fixed and known in advance. There is no decision that needs "reasoning".
+- With the same inputs, it always does the same thing. This makes the system predictable and reproducible.
+- It is easier to test and debug: when something fails, you know exactly at which step.
+- It spends no tokens or API money just to coordinate.
+- It removes the risk of hallucination in the control flow, for example skipping an agent or running in the wrong order.
+- The LLM is kept for where it adds value: inside the agents (analysing jobs, companies, the market, interviews).
 
-**Consequências**
-- O repositório tem de continuar **privado**. Se algum dia passar a público, é obrigatório antes retirar o MASTER_PROFILE do Git **e do histórico** (não basta apagar o ficheiro, porque as versões antigas ficam guardadas nos commits anteriores).
-- Não partilhar o repositório nem dar acesso a terceiros sem ter isto em conta.
-- O `.gitignore` não é alterado: o ficheiro entra no Git por decisão explícita.
-
----
-
-## D-003 — Python + API da Anthropic direta, sem frameworks de agentes
-
-- **Data:** 2026-11-23
-- **Estado:** Aceite em parte (23/11/2026): Python e sem frameworks de agentes. **A forma de aceder ao LLM foi substituída pela D-009** (Claude Code com a subscrição Pro, em vez da API direta)
-
-**Contexto:** era preciso escolher a linguagem e a forma de usar o LLM. As alternativas eram: API direta, frameworks de agentes (LangChain, CrewAI) ou Managed Agents da Anthropic (agentes alojados pela Anthropic).
-
-**Decisão:** Python 3.12+ e a biblioteca oficial `anthropic` (Messages API), com structured outputs validados por Pydantic. Modelo por omissão: `claude-opus-5-5`.
-
-**Motivo:** o fluxo é fixo (D-001) e cada agente faz uma tarefa delimitada, por isso não precisa de um agente autónomo. A API direta é a mais fácil de perceber para um principiante e fecha diretamente uma lacuna do perfil. Os Managed Agents cobram também o tempo de sessão e escondem a parte que se quer aprender.
-
-**Consequências:** somos nós a escrever o código de cada chamada e o tratamento de erros. Se mais tarde um agente precisar de muitos passos autónomos, reavaliar.
+**Consequences**
+- Changing the flow means changing the orchestrator's code. The flow does not adapt by itself.
+- Each agent's errors have to be handled explicitly in the code (retry, skip, record in `logs/`).
 
 ---
 
-## D-004 — SQLite como base de dados
+## D-002 — The MASTER_PROFILE stays out of Git
 
-- **Data:** 2026-11-23
-- **Estado:** Aceite (23/11/2026)
+- **Date:** 2026-11-17 (updated for this shareable copy)
+- **Status:** Accepted
 
-**Decisão:** uma base de dados SQLite num único ficheiro (`data/career.db`), fora do Git.
+**Context**
+`profile/MASTER_PROFILE.md` contains personal and salary data. The project's general rule is to keep personal data out of Git: `profile/raw/`, `data/` and `logs/` are excluded in `.gitignore`.
 
-**Motivo:** não precisa de servidor nem de instalação (vem com o Python), chega para um utilizador e milhares de vagas, e serve para praticar SQL (lacuna do perfil).
+**Decision**
+In this shareable copy, `profile/MASTER_PROFILE.md` is **excluded in `.gitignore`**. Only the blank template, `profile/MASTER_PROFILE.template.md`, is in Git.
 
-**Consequências:** sem acesso simultâneo de vários computadores. Cópias de segurança manuais do ficheiro. Se um dia for preciso, a migração para PostgreSQL é simples.
+**Reason**
+- The repository is public. A profile committed by mistake would be visible to anyone, and deleting it later is not enough: old versions stay in the earlier commits.
+- In the author's original project, the profile was versioned because that repository is **private**. If you keep your copy private you could do the same, but the safe default is to keep it out.
 
----
-
-## D-005 — Só fontes de vagas com acesso oficial ou público; LinkedIn, Indeed e Glassdoor só por importação manual
-
-- **Data:** 2026-11-23
-- **Estado:** Aceite para a V1 (23/11/2026)
-
-**Decisão:** o A1 usa a API do ITJobs (com chave), as APIs públicas de *job boards* Greenhouse/Lever/Ashby, e as APIs públicas de vagas remotas (Himalayas, RemoteOK, Remotive). O LinkedIn, o Indeed e o Glassdoor entram por importação manual (link ou texto colado na app).
-
-**Motivo:** o LinkedIn proíbe a recolha automática nos seus termos de utilização, e isso pode levar ao bloqueio da conta do utilizador, que é essencial para a procura de emprego. O Indeed e o Glassdoor não têm API pública de pesquisa de vagas.
-
-**Consequências:** cobertura automática menor nestes sites. Compensa-se com a lista de empresas-alvo (páginas de carreiras) e com a importação manual.
-
+**Consequences**
+- Back up your profile yourself (it is a single text file).
+- If you ever commit it by mistake to a public repository, you must remove it from Git **and from the history**.
 
 ---
 
-## D-006 — Pontuação e ranking em código; LLM para interpretar e justificar
+## D-003 — Python + the Anthropic API directly, no agent frameworks
 
-- **Data:** 2026-11-23
-- **Estado:** Aceite (23/11/2026)
+- **Date:** 2026-11-23
+- **Status:** Partly accepted (23/11/2026): Python and no agent frameworks. **The way of reaching the LLM was replaced by D-009** (Claude Code with the Pro subscription, instead of the API directly)
 
-**Decisão:** o pré-filtro do A1 e o ranking do A5 são fórmulas em código, com pesos num ficheiro de configuração. O LLM analisa os anúncios (A3) e escreve as justificações (A5), mas não decide a ordem final.
+**Context:** a language and a way of using the LLM had to be chosen. The alternatives were: the API directly, agent frameworks (LangChain, CrewAI) or Anthropic's Managed Agents (agents hosted by Anthropic).
 
-**Motivo:** transparência (sabe-se sempre porque é que uma vaga ficou à frente de outra), custo (as centenas de vagas do A1 não passam pelo LLM) e proteção contra pontuações inflacionadas.
+**Decision:** Python 3.12+ and the official `anthropic` library (Messages API), with structured outputs validated by Pydantic. Default model: `claude-opus-5-5`.
 
-**Consequências:** os pesos têm de ser afinados à mão na Fase 6, com base nos resultados.
+**Reason:** the flow is fixed (D-001) and each agent does a well-defined task, so no autonomous agent is needed. The API directly is the easiest to understand for a beginner, and learning it filled a gap in the author's profile. Managed Agents also charge for session time and hide the part we wanted to learn.
 
----
-
-## D-007 — Streamlit para a app local
-
-- **Data:** 2026-11-23
-- **Estado:** Aceite (23/11/2026)
-
-**Decisão:** a app local é feita em Streamlit.
-
-**Motivo:** escreve-se só em Python, sem HTML, CSS nem JavaScript, e corre no próprio computador.
-
-**Consequências:** o aspeto visual é limitado; chega para uso pessoal.
+**Consequences:** we write the code for each call and the error handling ourselves. If an agent later needs many autonomous steps, reconsider.
 
 ---
 
-## D-008 — Arranque manual do pipeline semanal
+## D-004 — SQLite as the database
 
-- **Data:** 2026-11-23
-- **Estado:** Aceite (23/11/2026)
+- **Date:** 2026-11-23
+- **Status:** Accepted (23/11/2026)
 
-**Contexto:** a proposta inicial era o Agendador de Tarefas do Windows, todas as segundas-feiras. O utilizador preferiu arrancar ele próprio o pipeline.
+**Decision:** a SQLite database in a single file (`data/career.db`), outside Git.
 
-**Decisão:** o pipeline corre quando o utilizador o arranca: com um comando no terminal ou um atalho `.bat` e, mais tarde, com um botão na app. A app mostra há quantos dias foi a última execução, para servir de lembrete.
+**Reason:** it needs no server and no installation (it comes with Python), it is enough for one user and thousands of jobs, and it is a good way to practise SQL.
 
-**Motivo:** o utilizador controla quando corre e quanto gasta, e não há execuções com o PC ocupado ou sem rede. Os dados continuam só no computador.
-
-**Consequências:** se o utilizador se esquecer, não há pesquisa nessa semana (o lembrete na app reduz este risco). O orchestrator tem de funcionar bem com qualquer intervalo entre execuções (por exemplo, duas semanas seguidas sem correr), pelo que o A1 procura as vagas publicadas desde a **última execução**, e não "na última semana". Juntar o Agendador mais tarde é simples, porque o comando é o mesmo.
+**Consequences:** no simultaneous access from several computers. Backups of the file are manual. If ever needed, moving to PostgreSQL is simple.
 
 ---
 
-## D-009 — O LLM é usado através do Claude Code (subscrição Pro), não da API paga
+## D-005 — Only job sources with official or public access; LinkedIn, Indeed and Glassdoor only by manual import
 
-- **Data:** 2026-11-23
-- **Estado:** Aceite (23/11/2026). Escolhida pelo utilizador: opção B da secção 10 de `ARCHITECTURE.md`
+- **Date:** 2026-11-23
+- **Status:** Accepted for V1 (23/11/2026)
 
-**Contexto:** a subscrição Claude Pro não inclui a API da Anthropic. As alternativas eram a API com créditos pré-pagos (opção A) e o Claude Code em modo não interativo (opção B).
+**Decision:** A1 uses the ITJobs API (with a key), the public APIs of the Greenhouse/Lever/Ashby job boards, and public APIs of remote job boards (in the current version: Himalayas and Working Nomads). LinkedIn, Indeed and Glassdoor come in by manual import (a link or text pasted into the app).
 
-**Decisão:** os agentes que precisam de LLM (A2, A3, A4, A5 nas justificações e A6) chamam o comando `claude -p` (modo não interativo do Claude Code) a partir do Python. O pedido vai no texto e o resultado é pedido em JSON (`--output-format json`), que depois é validado com Pydantic.
+**Reason:** LinkedIn's terms of use forbid automated collection, and that can get the user's account blocked, which is essential for a job search. Indeed and Glassdoor have no public API for job searches.
 
-**Motivo:** sem custo extra além da subscrição Pro, que o utilizador já paga.
-
-**Consequências:**
-- Os limites de utilização são os da subscrição Pro e são **partilhados** com o uso normal do Claude e com o tempo em que estamos a construir o projeto. O pipeline deve analisar poucas vagas de cada vez (as melhores do pré-filtro) e conseguir continuar no dia seguinte se o limite for atingido.
-- Perde-se a Batch API e parte do controlo sobre o formato da resposta. Por isso, cada resposta do LLM é sempre validada no código antes de ser gravada.
-- Menos aprendizagem direta da API. Fica uma camada própria (`agents/common/llm.py`) que esconde esta escolha: se um dia se passar para a opção A, só essa camada muda.
-- ⚠️ A variável `ANTHROPIC_API_KEY` **não** deve estar definida quando o `claude` é chamado. Se estiver, o Claude Code usa a API, que é paga à parte, em vez da subscrição. A camada `llm.py` retira-a ao chamar o comando.
+**Consequences:** less automatic coverage of these sites. This is compensated by the list of target companies (careers pages) and by manual import. D-010 later added LinkedIn's email alerts.
 
 ---
 
-## D-010 — O A1 lê os alertas de vagas do LinkedIn a partir de uma etiqueta do Gmail
+## D-006 — Scoring and ranking in code; the LLM interprets and explains
 
-- **Data:** 2026-11-24
-- **Estado:** Aceite (24/11/2026). Pedido pelo utilizador
+- **Date:** 2026-11-23
+- **Status:** Accepted (23/11/2026)
 
-**Contexto:** o LinkedIn não tem API e proíbe a recolha automática (D-005), mas o utilizador recebe no Gmail os alertas de vagas do LinkedIn.
+**Decision:** A1's pre-filter and A5's ranking are formulas in code, with the weights in a configuration file. The LLM analyses the ads (A3) and writes the explanations (A5), but does not decide the final order.
 
-**Decisão:** o A1 lê, através da **API oficial do Gmail**, **só os emails com uma etiqueta escolhida pelo utilizador** (`GMAIL_LABEL` no `.env`).
-- A única permissão pedida é `gmail.readonly`. O programa não consegue enviar, apagar, mover nem marcar emails como lidos, nem por engano.
-- A autorização é dada uma vez no browser e fica em `secrets/`, uma pasta ignorada pelo Git.
-- *Alternativa abandonada:* IMAP com palavra-passe de aplicação. A Google não disponibilizou essa opção na conta do utilizador ("não está disponível para a sua conta"), mesmo com a verificação em 2 passos ativa.
-- De cada alerta tiram-se o título, a empresa, a localização e o link da vaga.
+**Reason:** transparency (you always know why one job ranks above another), cost (the hundreds of jobs from A1 do not go through the LLM) and protection against inflated scores.
 
-**Motivo:** o sistema lê o email do próprio utilizador e **não acede ao site do LinkedIn**, por isso continua dentro da D-005.
-
-**Consequências:**
-- Os alertas não trazem o texto completo do anúncio, e o sistema **não abre** as páginas do LinkedIn para o obter, porque isso seria recolha automática.
-- Estas vagas entram na triagem e na app com os dados do email. Se a mesma vaga já estiver guardada como remota, ou com o mesmo local, os duplicados juntam-se.
-- Para o A3 analisar a fundo uma vaga só do LinkedIn, o utilizador abre a vaga na página **Vagas** da app e cola lá o texto do anúncio. Até lá, o A3 não gasta limite com ela.
-- O acesso pode ser retirado a qualquer momento em https://myaccount.google.com/permissions.
-- É preciso um projeto gratuito no Google Cloud. A app fica em modo **Teste**, com a tua conta como utilizador de teste. Para a pôr "Em produção", a Google exige uma página inicial e uma política de privacidade públicas, o que não compensa numa app pessoal (2026-12-03).
-- Em modo Teste, **a autorização expira ao fim de 7 dias**. Renova-se com um duplo clique em `authorize_gmail.bat`. Se expirar, as outras fontes continuam e os alertas em falta são lidos na execução seguinte à renovação.
+**Consequences:** the weights have to be tuned by hand, based on the results.
 
 ---
 
-## D-011 — Vagas de transição só entram na shortlist a partir de um mínimo
+## D-007 — Streamlit for the local app
 
-- **Data:** 2026-12-03
-- **Estado:** Aceite (03/12/2026). Correção pedida pelo utilizador
+- **Date:** 2026-11-23
+- **Status:** Accepted (23/11/2026)
 
-**Contexto:** o brief diz para não eliminar automaticamente as vagas de transição. Na run 3, isso pôs na shortlist vagas inviáveis (uma com compatibilidade 2 em 100). Além disso, 5 das 10 análises foram gastas em vagas "Forward Deployed Engineer", todas com compatibilidade entre 2 e 32.
+**Decision:** the local app is built with Streamlit.
 
-**Decisão:**
-- As vagas de Nível 3 precisam de compatibilidade **≥ 40** para entrar na shortlist (a categoria B exige 50).
-- As vagas **"Forward Deployed"** ficam de fora na triagem do A1, porque o perfil só as recomenda "depois de reforçar a programação".
+**Reason:** it is written in Python only, with no HTML, CSS or JavaScript required, and it runs on your own computer.
 
-**Consequências:** nenhuma vaga é apagada. Continuam na base de dados e na página **Vagas** da app. Quando a programação estiver reforçada, volta-se a pôr a regra "forward deployed" no Nível 3, em `config/prefilter.toml`.
+**Consequences:** the visual design is limited; it is enough for personal use. (A small `style.css` was added later for a cleaner look.)
 
 ---
 
-## D-012 — Quem vai à web não vê o perfil; quem vê o perfil não vai à web
+## D-008 — The weekly pipeline is started by hand
 
-- **Data:** 2026-12-04
-- **Estado:** Aceite (04/12/2026)
+- **Date:** 2026-11-23
+- **Status:** Accepted (23/11/2026)
 
-**Contexto:** o A2, o A4 e o A6 precisam de informação da web, e o A6 precisa também do perfil do utilizador (com dados pessoais e salariais). Uma página maliciosa pode conter instruções escondidas para tirar dados ao LLM.
+**Context:** the first proposal was the Windows Task Scheduler, every Monday. The user preferred to start the pipeline themselves.
 
-**Decisão:**
-- O **A2** e o modo geral do **A4** pesquisam na web, mas **nunca recebem o perfil**, as notas nem as candidaturas. Só podem usar as ferramentas `WebSearch` e `WebFetch`.
-- O **A3**, o **A5** e o **A6** usam dados do utilizador, mas **não têm acesso à web**. O A6 lê o relatório da empresa que o A2 já guardou.
-- O **A2 corre depois do A3**, e não em paralelo, para só investigar empresas com vagas que valem a pena. Os agentes correm um a seguir ao outro.
+**Decision:** the pipeline runs when the user starts it: with a command in the terminal, a `.bat` shortcut or a button in the app. The app shows how many days ago the last run was, as a reminder.
 
-**Consequências:** o A6 só conhece a empresa se o A2 já a tiver investigado. Na app há um botão para o fazer. O pipeline demora um pouco mais do que em paralelo, mas gasta menos do limite da subscrição.
+**Reason:** the user controls when it runs and how much of the usage limit it spends, and there are no runs while the PC is busy or offline. The data stays on the computer.
+
+**Consequences:** if the user forgets, there is no search that week (the reminder in the app reduces this risk). The orchestrator has to work with any interval between runs (for example, two weeks without running), so A1 searches for jobs posted since the **last run**, not "in the last week". Adding the Task Scheduler later is simple, because the command is the same.
+
+---
+
+## D-009 — The LLM is used through Claude Code (Pro subscription), not the paid API
+
+- **Date:** 2026-11-23
+- **Status:** Accepted (23/11/2026). Chosen by the user: option B in section 10 of `ARCHITECTURE.md`
+
+**Context:** the Claude Pro subscription does not include the Anthropic API. The alternatives were the API with prepaid credits (option A) and Claude Code in non-interactive mode (option B).
+
+**Decision:** the agents that need an LLM (A2, A3, A4, A5 for the explanations, and A6) call the `claude -p` command (Claude Code's non-interactive mode) from Python. The request goes in the text and the result is requested as JSON (`--output-format json`), which is then validated with Pydantic.
+
+**Reason:** no extra cost beyond the Pro subscription, which the user already pays for.
+
+**Consequences:**
+- The usage limits are those of the Pro subscription and are **shared** with normal use of Claude and of Claude Code. The pipeline should analyse a few jobs at a time (the best from the pre-filter) and be able to carry on the next day if the limit is reached.
+- The Batch API and some control over the response format are lost. So every LLM response is always validated in the code before it is saved.
+- Less direct learning of the API. A layer of our own (`agents/common/llm.py`) hides this choice: if one day we move to option A, only that layer changes.
+- ⚠️ The `ANTHROPIC_API_KEY` variable must **not** be set when `claude` is called. If it is, Claude Code uses the API, which is billed separately, instead of the subscription. The `llm.py` layer removes it when it calls the command.
+
+---
+
+## D-010 — A1 reads LinkedIn job alerts from a Gmail label
+
+- **Date:** 2026-11-24
+- **Status:** Accepted (24/11/2026). Requested by the user
+
+**Context:** LinkedIn has no API and forbids automated collection (D-005), but the user receives LinkedIn's job alerts in Gmail.
+
+**Decision:** through the **official Gmail API**, A1 reads **only the emails with a label chosen by the user** (`GMAIL_LABEL` in `.env`).
+- The only permission requested is `gmail.readonly`. The program cannot send, delete, move or mark emails as read, not even by mistake.
+- The authorisation is given once in the browser and stored in `secrets/`, a folder ignored by Git.
+- *Alternative dropped:* IMAP with an app password. Google did not offer that option on the user's account ("not available for your account"), even with 2-step verification turned on.
+- From each alert, A1 takes the job title, company, location and link.
+
+**Reason:** the system reads the user's own email and **does not access the LinkedIn website**, so it stays within D-005.
+
+**Consequences:**
+- The alerts do not include the full text of the ad, and the system **does not open** LinkedIn pages to get it, because that would be automated collection.
+- These jobs go into the pre-filter and the app with the data from the email. If the same job is already saved as remote, or with the same location, the duplicates are merged.
+- For A3 to analyse a LinkedIn-only job in depth, the user opens it on the **Jobs** page of the app and pastes the text of the ad there. Until then, A3 spends none of the usage limit on it.
+- Access can be removed at any time at https://myaccount.google.com/permissions.
+- A free Google Cloud project is needed. The app stays in **Testing** mode, with your account as a test user. To put it "In production", Google requires a public home page and privacy policy, which is not worth it for a personal app (2026-12-03).
+- In Testing mode, **the authorisation expires after 7 days**. Renew it by double-clicking `authorize_gmail.bat`. If it expires, the other sources keep working and the missing alerts are read in the first run after renewing.
+
+---
+
+## D-011 — Transition jobs only enter the shortlist above a minimum
+
+- **Date:** 2026-12-03
+- **Status:** Accepted (03/12/2026). Correction requested by the user
+
+**Context:** the brief says not to drop transition jobs automatically. In run 3, that put unrealistic jobs in the shortlist (one with a compatibility of 2 out of 100). Also, 5 of the 10 analyses were spent on "Forward Deployed Engineer" jobs, all with a compatibility between 2 and 32.
+
+**Decision:**
+- Level 3 jobs need a compatibility of **≥ 40** to enter the shortlist (category B requires 50).
+- **"Forward Deployed"** jobs are filtered out in A1's pre-filter, because the author's profile only recommends them "after strengthening programming".
+
+**Consequences:** no job is deleted. They stay in the database and on the **Jobs** page of the app. When programming skills are stronger, the "forward deployed" rule goes back to Level 3 in `config/prefilter.toml`. Adjust both rules to your own profile.
+
+---
+
+## D-012 — Agents that search the web never see the profile; agents that see the profile never search the web
+
+- **Date:** 2026-12-04
+- **Status:** Accepted (04/12/2026)
+
+**Context:** A2, A4 and A6 need information from the web, and A6 also needs the user's profile (with personal and salary data). A malicious web page can contain hidden instructions to extract data from the LLM.
+
+**Decision:**
+- **A2** and the general mode of **A4** search the web, but **never receive the profile**, the notes or the applications. They can only use the `WebSearch` and `WebFetch` tools.
+- **A3**, **A5** and **A6** use the user's data, but **have no web access**. A6 reads the company report that A2 has already saved.
+- **A2 runs after A3**, not in parallel, so it only researches companies with jobs worth applying to. The agents run one after the other.
+
+**Consequences:** A6 only knows about the company if A2 has already researched it. There is a button in the app to do that. The pipeline takes a little longer than in parallel, but it uses less of the subscription's limit.

@@ -1,15 +1,14 @@
 # agents/
 
-Código do orchestrator e dos seis agentes. Cada subpasta corresponde a um componente. A arquitetura e o pipeline estão descritos em `docs/ARCHITECTURE.md`.
+Code for the orchestrator and the six agents. Each subfolder is one component. The architecture and the pipeline are described in `docs/ARCHITECTURE.md`.
 
-| Pasta | Componente |
+| Folder | Component |
 |---|---|
-| `orchestrator/` | Coordenador determinístico do pipeline |
+| `orchestrator/` | Deterministic coordinator of the pipeline |
 | `a1_job_finder/` | A1 — Job Opportunity Finder |
 | `a2_company_intel/` | A2 — Company Intelligence |
 | `a3_job_intel/` | A3 — Job Intelligence |
 | `a4_market_intel/` | A4 — Market Intelligence Analyst |
 | `a5_matchmaker/` | A5 — Opportunity Matchmaker |
 | `a6_interview_prep/` | A6 — Interview Preparation |
-
-Ainda não existe código. A implementação começa na FASE 5, pelo A1.
+| `common/` | Shared code: database, LLM calls, data models |

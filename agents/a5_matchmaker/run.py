@@ -25,7 +25,7 @@ from agents.common import llm
 from agents.common.db import PROJECT_ROOT, connect, init_db
 
 REPORTS_DIR = PROJECT_ROOT / "data" / "reports"
-CATEGORY_NAMES = {"A": "Excelente oportunidade", "B": "Oportunidade interessante", "C": "Oportunidade de transição"}
+CATEGORY_NAMES = {"A": "Excellent opportunity", "B": "Interesting opportunity", "C": "Transition opportunity"}
 
 
 @dataclass
@@ -117,12 +117,12 @@ def write_report(run_id: int, items: list[ShortlistItem], considered: int) -> Pa
     today = datetime.now(UTC).strftime("%Y-%m-%d")
     path = REPORTS_DIR / f"shortlist_{today}_run{run_id}.md"
     lines = [
-        f"# Shortlist de oportunidades — {today}",
+        f"# Opportunity shortlist — {today}",
         "",
-        f"Execução {run_id}. Vagas analisadas consideradas: {considered}. Na shortlist: {len(items)}.",
-        "A ordem é calculada em código (`config/ranking.toml`); o texto \"Porquê\" foi escrito pelo LLM.",
+        f"Run {run_id}. Analysed jobs considered: {considered}. In the shortlist: {len(items)}.",
+        "The order is calculated in code (`config/ranking.toml`); the \"Why\" text was written by the LLM.",
         "",
-        "| # | Cat. | Pontuação | Compat. | Vaga | Empresa | Vale a pena? |",
+        "| # | Cat. | Score | Compat. | Job | Company | Worth applying? |",
         "|---|---|---|---|---|---|---|",
     ]
     for n, item in enumerate(items, start=1):
@@ -136,27 +136,27 @@ def write_report(run_id: int, items: list[ShortlistItem], considered: int) -> Pa
             f"## {n}. {item.title} — {item.company}",
             "",
             f"**Categoria {item.result.category}** ({CATEGORY_NAMES[item.result.category]}) · "
-            f"pontuação final **{item.result.final_score:.0f}** · compatibilidade {a['compatibility_score']}/100 · "
-            f"nível do perfil: {a['profile_level'] or 'nenhum'}",
+            f"final score **{item.result.final_score:.0f}** · compatibility {a['compatibility_score']}/100 · "
+            f"profile level: {a['profile_level'] or 'none'}",
             "",
             f"- **Resumo:** {a['summary']}",
             f"- **Local / regime:** {item.location or 'desconhecido'} · {facts['work_mode']}",
-            f"- **Salário:** {facts['salary_in_ad'] or 'não indicado no anúncio'} ({item.result.salary_note})",
-            f"- **Senioridade:** {facts['seniority']} · **Contrato:** {facts['contract_type'] or 'não indicado'}",
+            f"- **Salary:** {facts['salary_in_ad'] or 'not stated in the ad'} ({item.result.salary_note})",
+            f"- **Seniority:** {facts['seniority']} · **Contract:** {facts['contract_type'] or 'not stated'}",
             f"- **Lacunas:** {'; '.join(a['gaps']) or 'nenhuma indicada'}",
-            f"- **Sinais de alerta:** {'; '.join(a['red_flags']) or 'nenhum'}",
-            f"- **Empresa:** {item.company_report['summary'] if item.company_report else 'ainda não investigada (A2)'}",
+            f"- **Red flags:** {'; '.join(a['red_flags']) or 'none'}",
+            f"- **Company:** {item.company_report['summary'] if item.company_report else 'not researched yet (A2)'}",
             f"- **Links:** {' · '.join(item.urls) or 'nenhum'}",
-            f"- **Visto pela última vez:** {item.last_seen_at[:10]}",
+            f"- **Last seen:** {item.last_seen_at[:10]}",
         ]
         if item.explanation:
             lines += [
-                f"- **Porquê:** {item.explanation.why_recommended}",
+                f"- **Why:** {item.explanation.why_recommended}",
                 f"- **Vale a pena candidatar-me?** {item.explanation.worth_applying}",
-                f"- **Próximo passo:** {item.explanation.next_step}",
+                f"- **Next step:** {item.explanation.next_step}",
             ]
         breakdown = ", ".join(f"{k} {v:.0f}" for k, v in item.result.breakdown.items())
-        lines.append(f"- *Pontuação por componente:* {breakdown}")
+        lines.append(f"- *Score by component:* {breakdown}")
     path.write_text("\n".join(lines) + "\n", encoding="utf-8")
     return path
 

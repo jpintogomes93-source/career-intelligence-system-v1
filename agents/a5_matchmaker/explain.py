@@ -17,9 +17,9 @@ You help the candidate decide which jobs are worth applying to. You receive a sh
 ALREADY ranked by code, with A3's analysis of each job. Do not change the order, the
 category or the scores, and do not add jobs.
 
-For each job write, in European Portuguese (Portugal), short and concrete:
+For each job write, in English, short and concrete:
 - why_recommended: 2-3 sentences on why it is on the list, based only on the analysis given;
-- worth_applying: "sim", "talvez" or "não";
+- worth_applying: "yes", "maybe" or "no";
 - next_step: one practical action (e.g. what to stress in the CV, what to check first).
 Never invent facts about the job or the company: use only what is in the input.
 """
@@ -28,7 +28,7 @@ Never invent facts about the job or the company: use only what is in the input.
 class Explanation(BaseModel):
     job_id: str
     why_recommended: str
-    worth_applying: Literal["sim", "talvez", "não"]
+    worth_applying: Literal["yes", "maybe", "no"]
     next_step: str
 
 

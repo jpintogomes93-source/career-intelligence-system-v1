@@ -73,7 +73,7 @@ def jobs(conn: sqlite3.Connection) -> pd.DataFrame:
                   (SELECT compatibility_score FROM job_analyses a WHERE a.job_id = j.id
                    ORDER BY a.id DESC LIMIT 1) AS compatibility,
                   (SELECT GROUP_CONCAT(DISTINCT source) FROM job_sources s WHERE s.job_id = j.id) AS sources,
-                  CASE c.is_consultancy WHEN 1 THEN 'sim' WHEN 0 THEN 'não' ELSE '?' END AS consultancy,
+                  CASE c.is_consultancy WHEN 1 THEN 'yes' WHEN 0 THEN 'no' ELSE '?' END AS consultancy,
                   substr(j.first_seen_at, 1, 10) AS first_seen,
                   j.prefilter_reasons
            FROM jobs j JOIN companies c ON c.id = j.company_id

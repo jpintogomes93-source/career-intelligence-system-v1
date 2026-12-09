@@ -1,5 +1,5 @@
 # A5 — Opportunity Matchmaker
 
-Consolida a informação do A1, A2, A3 e A4 e produz um ranking e uma shortlist de oportunidades nas categorias **A** (excelente), **B** (interessante) e **C** (transição), com a justificação de cada recomendação.
+Brings together the information from A1, A2, A3 and A4 and produces a ranking and a shortlist of opportunities in the categories **A** (excellent), **B** (interesting) and **C** (transition), with the reason for each recommendation.
 
-Corre depois de A2, A3 e A4 terminarem. Detalhes em `docs/PROJECT_BRIEF.md`.
+It runs after A2, A3 and A4. Details in `docs/PROJECT_BRIEF.md`.

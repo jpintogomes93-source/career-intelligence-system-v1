@@ -1,19 +1,19 @@
 # profile/
 
-O teu perfil profissional: é a referência de todos os agentes. Faz isto **antes** de correr os agentes.
+Your professional profile: the reference for every agent. Do this **before** running the agents.
 
-1. Copia o modelo: `Copy-Item profile\MASTER_PROFILE.template.md profile\MASTER_PROFILE.md`
-2. Abre o Claude (no claude.ai ou no Claude Code) e cola este pedido:
+1. Copy the template: `Copy-Item profile\MASTER_PROFILE.template.md profile\MASTER_PROFILE.md`
+2. Open Claude (on claude.ai or in Claude Code) and paste this prompt:
 
-   > Age como um consultor de carreira sénior especializado no mercado tecnológico. Não assumas que conheces as minhas competências nem a minha senioridade.
-   > Entrevista-me, uma pergunta de cada vez, sobre o que eu fazia realmente no dia a dia, para além do CV. Questiona as respostas vagas.
-   > Classifica cada competência como comprovada, formação, conhecimento teórico, contacto pontual ou a desenvolver.
-   > No fim, preenche o modelo `MASTER_PROFILE.template.md` comigo. Confirma comigo antes de o dares como final.
+   > Act as a senior career consultant specialised in the tech market. Don't assume you know my skills or my seniority.
+   > Interview me, one question at a time, about what I really did each day, beyond my CV. Question vague answers.
+   > Label each skill as proven by experience, training, theoretical knowledge, brief contact or to develop.
+   > At the end, fill in the `MASTER_PROFILE.template.md` template with me. Check it with me before you treat it as final.
 
-3. Junta o teu CV e o teu LinkedIn quando ele os pedir. Não incluas informação confidencial das empresas onde trabalhaste.
-4. Revê o resultado com calma e guarda-o em `profile/MASTER_PROFILE.md`.
-5. Passa as funções (secção 8) para `config/prefilter.toml` e o salário (secção 13) para `config/ranking.toml`.
+3. Share your CV and your LinkedIn profile when it asks for them. Leave out confidential information about the companies you worked for.
+4. Review the result carefully and save it as `profile/MASTER_PROFILE.md`.
+5. Copy the roles (section 8) to `config/prefilter.toml` and the salary (section 13) to `config/ranking.toml`.
 
-O `MASTER_PROFILE.md` e a pasta `raw/` (CV e outros documentos) **nunca vão para o Git**: o `.gitignore` já os exclui.
+`MASTER_PROFILE.md` and the `raw/` folder (CV and other documents) **never go to Git**: `.gitignore` already excludes them.
 
-O brief completo do projeto, com as instruções originais da entrevista, está em `docs/PROJECT_BRIEF.md` (secção 2).
+The full project brief, with the original instructions for the interview, is in `docs/PROJECT_BRIEF.md` (section 2).

@@ -92,7 +92,7 @@ def test_market_statistics(conn):
     assert stats["method"]["unique_jobs"] == 3 and stats["method"]["tech_jobs"] == 2
     technologies = {row["technology"]: row["jobs"] for row in stats["technologies"]}
     assert technologies["SQL"] == 2  # the nurse ad does not count
-    assert {row["category"] for row in stats["categories"]} >= {"Backend", "Inteligência Artificial / ML"}
+    assert {row["category"] for row in stats["categories"]} >= {"Backend", "Artificial Intelligence / ML"}
 
 
 def test_annual_salary_only_when_published_as_annual():

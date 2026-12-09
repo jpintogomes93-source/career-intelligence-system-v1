@@ -103,7 +103,7 @@ def test_run_a5_builds_shortlist_report_and_explanations(conn):
     def fake_ask(prompt, system, output_model):
         ids = [item["job_id"] for item in json.loads(prompt.split("\n", 1)[1])]
         answer = output_model.model_validate({"items": [
-            {"job_id": i, "why_recommended": "Bom encaixe.", "worth_applying": "sim", "next_step": "Candidatar."}
+            {"job_id": i, "why_recommended": "Good fit.", "worth_applying": "yes", "next_step": "Apply."}
             for i in ids]})
         from agents.common.llm import LLMUsage
         return answer, LLMUsage("fake", 10, 10, 1, 0.0)
@@ -112,10 +112,10 @@ def test_run_a5_builds_shortlist_report_and_explanations(conn):
 
     assert [i.title for i in summary.shortlist] == ["Job 1", "Job 2", "Job 3"]  # job 4 left out
     assert [i.result.category for i in summary.shortlist] == ["A", "B", "C"]
-    assert all(i.explanation.worth_applying == "sim" for i in summary.shortlist)
+    assert all(i.explanation.worth_applying == "yes" for i in summary.shortlist)
     assert conn.execute("SELECT COUNT(*) FROM shortlist WHERE run_id = 1").fetchone()[0] == 3
     report = summary.report_path.read_text(encoding="utf-8")
-    assert "Job 1" in report and "Bom encaixe." in report
+    assert "Job 1" in report and "Good fit." in report
 
 
 def test_run_a5_without_llm_and_running_twice_replaces(conn):

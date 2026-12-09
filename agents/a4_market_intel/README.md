@@ -1,8 +1,8 @@
 # A4 — Market Intelligence Analyst
 
-Analisa o mercado de trabalho tecnológico: procura, segmentação por área, salários, senioridade e tendências. Tem dois modos:
+Analyses the tech job market: demand, areas, salaries, seniority and trends. It has two modes:
 
-- **General Market Research**: independente, não precisa do MASTER PROFILE.
-- **Integrated Market Research**: analisa as vagas recolhidas pelo A1. É o modo usado no pipeline semanal.
+- **General Market Research**: independent, does not need the MASTER PROFILE. It researches a topic on the web.
+- **Integrated Market Research**: analyses the jobs collected by A1. This is the mode used in the weekly pipeline.
 
-Indica sempre a origem dos dados, o período, a dimensão da amostra e as limitações. Detalhes em `docs/PROJECT_BRIEF.md`.
+It always states where the data comes from, the period, the sample size and the limitations. Details in `docs/PROJECT_BRIEF.md`.

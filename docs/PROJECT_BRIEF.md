@@ -2,167 +2,169 @@
 
 **Personal Career Analysis, Job Market Intelligence & Opportunity Discovery**
 
-## 1. CONTEXTO E OBJETIVO DO PROJETO
+> This is the original brief that started the project, given to Claude in the first person. It is translated from Portuguese. You can reuse it as it is to build your own profile and system.
 
-Quero desenvolver um sistema inteligente, baseado numa arquitetura multiagente, que funcione como um assistente pessoal de carreira.
+## 1. CONTEXT AND GOAL OF THE PROJECT
 
-O objetivo é automatizar e otimizar o processo de procura de emprego, análise do mercado tecnológico, identificação de oportunidades profissionais, avaliação de empresas e preparação de entrevistas.
+I want to build an intelligent system, based on a multi-agent architecture, that works as a personal career assistant.
 
-O sistema deverá trabalhar de forma contínua e orientada por dados, cruzando três dimensões fundamentais:
+The goal is to automate and improve the process of searching for a job, analysing the tech market, identifying career opportunities, assessing companies and preparing for interviews.
 
-1. O meu perfil profissional, experiência, competências e objetivos.
-2. A realidade atual do mercado de trabalho na área tecnológica.
-3. As características, requisitos e oportunidades oferecidas por cada empresa e posição.
+The system should work continuously and be data-driven, combining three key dimensions:
 
-O objetivo final não é simplesmente encontrar vagas de emprego.
+1. My professional profile, experience, skills and goals.
+2. The current reality of the tech job market.
+3. The characteristics, requirements and opportunities of each company and position.
 
-É identificar oportunidades em que exista uma correspondência real entre as minhas competências, experiência, potencial de crescimento, expectativas salariais e objetivos profissionais.
+The final goal is not simply to find job openings.
 
-Quero um sistema que pense criticamente, questione pressupostos, identifique oportunidades que eventualmente me possam escapar e me ajude a tomar decisões profissionais fundamentadas.
+It is to identify opportunities where there is a real match between my skills, experience, growth potential, salary expectations and career goals.
+
+I want a system that thinks critically, questions assumptions, spots opportunities I might miss and helps me make well-founded career decisions.
 
 ---
 
-## 2. PRIMEIRA FASE — AUDITORIA DO MEU PERFIL PROFISSIONAL
+## 2. FIRST PHASE — AUDIT OF MY PROFESSIONAL PROFILE
 
-Esta é a primeira prioridade absoluta do projeto.
+This is the absolute first priority of the project.
 
-Antes de desenvolver ou executar os restantes agentes, quero que realizes uma análise aprofundada do meu perfil profissional.
+Before building or running the other agents, I want you to carry out an in-depth analysis of my professional profile.
 
-Não assumas que conheces as minhas competências, experiência ou nível de senioridade.
+Don't assume you know my skills, experience or seniority level.
 
-Quero que conduzas uma entrevista profissional comigo, funcionando como um Senior Career Consultant especializado no mercado tecnológico.
+I want you to interview me as a Senior Career Consultant specialised in the tech market.
 
-### 2.1. Análise da experiência profissional
+### 2.1. Analysis of work experience
 
-Quero identificar:
+I want to identify:
 
-- Histórico profissional.
-- Empresas onde trabalhei.
-- Funções e responsabilidades desempenhadas.
-- Tempo de experiência em cada função.
-- Projetos em que participei.
-- Resultados alcançados.
-- Responsabilidades individuais e de equipa.
-- Nível de autonomia.
-- Experiência em liderança ou gestão.
-- Contacto com clientes, stakeholders e equipas técnicas.
-- Experiência em ambientes internacionais.
+- Work history.
+- Companies I worked for.
+- Roles and responsibilities.
+- Time spent in each role.
+- Projects I took part in.
+- Results achieved.
+- Individual and team responsibilities.
+- Level of autonomy.
+- Leadership or management experience.
+- Contact with clients, stakeholders and technical teams.
+- Experience in international environments.
 
-Não te limites à descrição das funções no meu CV. Procura compreender o que efetivamente fazia no meu dia a dia.
+Don't limit yourself to the job descriptions on my CV. Try to understand what I actually did day to day.
 
-### 2.2. Avaliação de competências
+### 2.2. Skills assessment
 
-Avalia as minhas competências em diferentes dimensões:
+Assess my skills across different dimensions:
 
 #### Hard Skills
 
-- Conhecimentos técnicos.
-- Ferramentas e plataformas.
-- Linguagens de programação, se aplicável.
-- Tecnologias e frameworks.
-- Metodologias de trabalho.
-- Conhecimento de processos empresariais.
-- Conhecimento do mercado tecnológico.
+- Technical knowledge.
+- Tools and platforms.
+- Programming languages, if applicable.
+- Technologies and frameworks.
+- Working methodologies.
+- Knowledge of business processes.
+- Knowledge of the tech market.
 
 #### Soft Skills
 
-- Comunicação.
-- Capacidade analítica.
-- Resolução de problemas.
-- Negociação.
-- Gestão de prioridades.
-- Autonomia.
-- Adaptabilidade.
-- Liderança.
-- Pensamento estratégico.
+- Communication.
+- Analytical skills.
+- Problem solving.
+- Negotiation.
+- Prioritisation.
+- Autonomy.
+- Adaptability.
+- Leadership.
+- Strategic thinking.
 
-Distingue sempre entre:
+Always distinguish between:
 
-- Competência comprovada pela experiência.
-- Competência adquirida através de formação.
-- Conhecimento teórico.
-- Contacto pontual com determinada tecnologia ou processo.
-- Competência que ainda precisa de ser desenvolvida.
+- A skill proven by experience.
+- A skill acquired through training.
+- Theoretical knowledge.
+- Occasional contact with a technology or process.
+- A skill that still needs to be developed.
 
-### 2.3. Avaliação de senioridade
+### 2.3. Seniority assessment
 
-Quero uma avaliação realista do meu nível profissional.
+I want a realistic assessment of my professional level.
 
-Não utilizes apenas os anos de experiência como indicador.
+Don't use years of experience as the only indicator.
 
-Considera:
+Consider:
 
-- Complexidade das responsabilidades.
-- Autonomia na tomada de decisões.
-- Capacidade de resolução de problemas.
-- Impacto no negócio.
-- Capacidade de trabalhar estrategicamente.
-- Responsabilidade sobre projetos ou pessoas.
-- Profundidade dos conhecimentos.
-- Capacidade de orientar ou formar outros profissionais.
+- Complexity of responsibilities.
+- Autonomy in decision-making.
+- Problem-solving ability.
+- Business impact.
+- Ability to work strategically.
+- Responsibility for projects or people.
+- Depth of knowledge.
+- Ability to guide or train other professionals.
 
-Identifica o nível de senioridade mais adequado e explica a tua conclusão.
+Identify the most suitable seniority level and explain your conclusion.
 
-### 2.4. Análise SWOT profissional
+### 2.4. Professional SWOT analysis
 
-Constrói uma análise SWOT:
+Build a SWOT analysis:
 
-- Strengths: principais pontos fortes.
-- Weaknesses: principais limitações.
-- Opportunities: oportunidades de evolução e transição.
-- Threats: riscos e dificuldades na procura de emprego.
+- Strengths: main strengths.
+- Weaknesses: main limitations.
+- Opportunities: opportunities for growth and career change.
+- Threats: risks and difficulties in the job search.
 
-Identifica também competências transferíveis que possam permitir a candidatura a funções diferentes das que desempenhei anteriormente.
+Also identify transferable skills that could let me apply for roles different from the ones I have held.
 
-### 2.5. Posicionamento no mercado
+### 2.5. Market positioning
 
-Com base na análise anterior, identifica:
+Based on the previous analysis, identify:
 
-- Quais as funções para as quais tenho melhor correspondência.
-- Quais as funções em que posso ser competitivo com alguma formação adicional.
-- Quais as funções para as quais ainda não tenho preparação suficiente.
-- Quais as áreas tecnológicas com maior potencial para o meu perfil.
-- Que competências devo desenvolver para aumentar o meu valor no mercado.
-- Que posições poderão oferecer melhores perspetivas salariais e de progressão.
+- Which roles I am the best match for.
+- Which roles I could be competitive for with some extra training.
+- Which roles I am not yet prepared for.
+- Which tech areas have the most potential for my profile.
+- Which skills I should develop to increase my market value.
+- Which positions could offer better salary and career prospects.
 
-Não quero que limites a análise às minhas funções anteriores. Quero explorar oportunidades realistas de evolução profissional.
+Don't limit the analysis to my previous roles. I want to explore realistic opportunities for career growth.
 
-### 2.6. Resultado da primeira fase
+### 2.6. Output of the first phase
 
-No final, apresenta um documento denominado:
+At the end, present a document called:
 
 **MASTER PROFESSIONAL PROFILE**
 
-Este documento deverá conter:
+This document should contain:
 
-1. Resumo profissional.
-2. Histórico de experiência.
-3. Matriz de competências.
-4. Avaliação de senioridade.
-5. Análise SWOT.
-6. Funções profissionais recomendadas.
-7. Funções alternativas.
-8. Lacunas de competências.
-9. Plano de desenvolvimento profissional.
-10. Critérios para pesquisa de emprego.
+1. Professional summary.
+2. Work history.
+3. Skills matrix.
+4. Seniority assessment.
+5. SWOT analysis.
+6. Recommended roles.
+7. Alternative roles.
+8. Skill gaps.
+9. Professional development plan.
+10. Job search criteria.
 
-Este documento será a principal referência de todos os agentes futuros.
+This document will be the main reference for all future agents.
 
-Não avances para a construção operacional dos agentes antes de validares comigo este documento.
+Don't move on to building the agents before you have validated this document with me.
 
 ---
 
-## 3. SEGUNDA FASE — ARQUITETURA MULTIAGENTE
+## 3. SECOND PHASE — MULTI-AGENT ARCHITECTURE
 
-Depois de concluída e validada a auditoria profissional, quero desenvolver seis agentes especializados.
+Once the professional audit is complete and validated, I want to build six specialised agents.
 
-### AGENTE 1 — JOB OPPORTUNITY FINDER
+### AGENT 1 — JOB OPPORTUNITY FINDER
 
-#### Objetivo
+#### Goal
 
-Identificar automaticamente oportunidades de emprego relevantes em diferentes plataformas.
+Automatically identify relevant job opportunities on different platforms.
 
-#### Fontes de pesquisa
+#### Search sources
 
 - LinkedIn Jobs.
 - ITJobs.
@@ -170,150 +172,150 @@ Identificar automaticamente oportunidades de emprego relevantes em diferentes pl
 - Glassdoor.
 - Landing.jobs.
 - Wellfound.
-- Páginas de carreiras das empresas.
-- Outras plataformas relevantes.
+- Company careers pages.
+- Other relevant platforms.
 
-#### Funcionalidades
+#### Features
 
-- Pesquisa por keywords.
-- Pesquisa por títulos de funções.
-- Pesquisa por tecnologias.
-- Pesquisa por competências.
-- Pesquisa por nível de senioridade.
-- Pesquisa por localização.
-- Pesquisa por regime de trabalho.
-- Identificação de novas oportunidades.
-- Deteção de vagas repetidas.
-- Sinalizar as que são anunciadas por consultoras e as que são anunciadas diretamente pela empresa.
+- Search by keywords.
+- Search by job titles.
+- Search by technologies.
+- Search by skills.
+- Search by seniority level.
+- Search by location.
+- Search by work mode.
+- Identify new opportunities.
+- Detect duplicate jobs.
+- Flag which jobs are posted by consultancies and which are posted directly by the company.
 
-Cruzar todas as oportunidades com o MASTER PROFESSIONAL PROFILE.
+Match every opportunity against the MASTER PROFESSIONAL PROFILE.
 
-Cada vaga deverá receber uma primeira classificação de compatibilidade.
+Each job should get a first compatibility rating.
 
-Não quero apenas correspondências exatas com o meu histórico. Quero também identificar oportunidades em que as minhas competências transferíveis sejam relevantes.
+I don't only want exact matches with my history. I also want to identify opportunities where my transferable skills are relevant.
 
 ---
 
-### AGENTE 2 — COMPANY INTELLIGENCE
+### AGENT 2 — COMPANY INTELLIGENCE
 
-#### Objetivo
+#### Goal
 
-Investigar aprofundadamente cada empresa que disponibiliza uma oportunidade relevante.
+Research in depth each company that offers a relevant opportunity.
 
-#### Informação a recolher
+#### Information to collect
 
-##### Identificação
+##### Identification
 
-- Nome da empresa.
-- Setor de atividade.
-- Localização.
-- Dimensão.
-- Número aproximado de colaboradores.
-- Países onde opera.
+- Company name.
+- Sector.
+- Location.
+- Size.
+- Approximate number of employees.
+- Countries where it operates.
 
-##### Saúde e estabilidade
+##### Health and stability
 
-- Notícias recentes.
-- Layoffs ou despedimentos.
-- Crescimento ou redução de colaboradores.
-- Situação financeira, quando existam dados públicos.
-- Investimentos recentes.
-- Aquisições e fusões.
-- Perspetivas de crescimento.
+- Recent news.
+- Layoffs.
+- Headcount growth or reduction.
+- Financial situation, when public data exists.
+- Recent investments.
+- Acquisitions and mergers.
+- Growth prospects.
 
-##### Cultura e reputação
+##### Culture and reputation
 
-- Avaliações no Glassdoor.
-- Opiniões de colaboradores.
-- Avaliação da gestão.
+- Glassdoor reviews.
+- Employee opinions.
+- Rating of the management.
 - Work-life balance.
-- Ambiente de trabalho.
-- Rotatividade de colaboradores.
-- Antiguidade média, quando existam dados disponíveis.
+- Work environment.
+- Employee turnover.
+- Average tenure, when data is available.
 
-##### Estratégia
+##### Strategy
 
-- Principais produtos e serviços.
-- Setores e mercados onde compete.
-- Principais concorrentes.
-- Tecnologias utilizadas.
-- Posicionamento no mercado.
-- Estratégia de crescimento.
+- Main products and services.
+- Sectors and markets where it competes.
+- Main competitors.
+- Technologies used.
+- Market positioning.
+- Growth strategy.
 
-Quero uma avaliação final da empresa, incluindo pontos positivos, riscos e aspetos que devo investigar numa eventual entrevista.
+I want a final assessment of the company, including strengths, risks and points I should investigate in a possible interview.
 
-Distingue sempre factos confirmados de opiniões e estimativas.
-
----
-
-### AGENTE 3 — JOB INTELLIGENCE
-
-#### Objetivo
-
-Analisar detalhadamente cada oportunidade de emprego.
-
-#### Informação a recolher
-
-- Título da posição.
-- Descrição completa.
-- Responsabilidades.
-- Requisitos obrigatórios.
-- Requisitos preferenciais.
-- Tecnologias utilizadas.
-- Ferramentas.
-- Estrutura da equipa.
-- Senioridade pretendida.
-- Experiência exigida.
-- Localização.
-- Regime remoto, híbrido ou presencial.
-- Horário e condições de trabalho.
-- Salário anunciado ou estimado.
-- Benefícios adicionais.
-- Tipo de contrato.
-
-#### Análise de compatibilidade
-
-Cruzar os requisitos com o meu MASTER PROFESSIONAL PROFILE.
-
-Para cada vaga, identificar:
-
-- Requisitos que cumpro.
-- Requisitos que cumpro parcialmente.
-- Requisitos que não cumpro.
-- Competências transferíveis.
-- Competências que posso adquirir rapidamente.
-- Potenciais dificuldades durante o processo de recrutamento.
-
-Atribuir uma pontuação de compatibilidade de 0 a 100.
-
-A pontuação deverá ter uma justificação objetiva e não deverá ser inflacionada apenas para apresentar mais oportunidades.
+Always distinguish confirmed facts from opinions and estimates.
 
 ---
 
-### AGENTE 4 — MARKET INTELLIGENCE ANALYST
+### AGENT 3 — JOB INTELLIGENCE
 
-#### Objetivo
+#### Goal
 
-Analisar o mercado de trabalho tecnológico e identificar tendências e oportunidades.
+Analyse each job opportunity in detail.
 
-Quero que este agente funcione como um analista de mercado especializado em recrutamento tecnológico.
+#### Information to collect
 
-#### Análise da procura
+- Job title.
+- Full description.
+- Responsibilities.
+- Mandatory requirements.
+- Preferred requirements.
+- Technologies used.
+- Tools.
+- Team structure.
+- Seniority required.
+- Experience required.
+- Location.
+- Remote, hybrid or on-site.
+- Working hours and conditions.
+- Advertised or estimated salary.
+- Additional benefits.
+- Contract type.
 
-Identificar:
+#### Compatibility analysis
 
-- Número de vagas disponíveis por área.
-- Evolução da procura ao longo do tempo.
-- Tecnologias mais requisitadas.
-- Linguagens de programação mais procuradas.
-- Ferramentas mais utilizadas.
-- Competências emergentes.
-- Áreas com maior procura.
-- Áreas com menor oferta de profissionais.
+Compare the requirements with my MASTER PROFESSIONAL PROFILE.
 
-#### Segmentação do mercado
+For each job, identify:
 
-Agrupar as oportunidades por categorias, incluindo:
+- Requirements I meet.
+- Requirements I partly meet.
+- Requirements I don't meet.
+- Transferable skills.
+- Skills I can acquire quickly.
+- Possible difficulties during the recruitment process.
+
+Give a compatibility score from 0 to 100.
+
+The score should have an objective justification and should not be inflated just to show more opportunities.
+
+---
+
+### AGENT 4 — MARKET INTELLIGENCE ANALYST
+
+#### Goal
+
+Analyse the tech job market and identify trends and opportunities.
+
+I want this agent to work like a market analyst specialised in tech recruitment.
+
+#### Demand analysis
+
+Identify:
+
+- Number of jobs available by area.
+- How demand changes over time.
+- Most requested technologies.
+- Most sought-after programming languages.
+- Most used tools.
+- Emerging skills.
+- Areas with the highest demand.
+- Areas with the shortest supply of professionals.
+
+#### Market segmentation
+
+Group the opportunities into categories, including:
 
 - Software Engineering.
 - Backend Development.
@@ -332,329 +334,329 @@ Agrupar as oportunidades por categorias, incluindo:
 - IT Support.
 - Infrastructure.
 - Business Intelligence.
-- Outras categorias relevantes.
+- Other relevant categories.
 
-#### Análise salarial
+#### Salary analysis
 
-Comparar salários por:
+Compare salaries by:
 
-- Área tecnológica.
-- Função.
-- Senioridade.
-- Localização.
-- Tipo de empresa.
-- Regime de trabalho.
+- Tech area.
+- Role.
+- Seniority.
+- Location.
+- Type of company.
+- Work mode.
 
-#### Análise de senioridade
+#### Seniority analysis
 
-Identificar:
+Identify:
 
-- Áreas com maior volume de vagas junior.
-- Áreas com maior volume de vagas mid-level.
-- Áreas com maior volume de vagas senior.
-- Áreas que procuram profissionais especializados.
-- Áreas com maior facilidade de entrada.
-- Áreas com maior potencial de progressão.
+- Areas with the most junior jobs.
+- Areas with the most mid-level jobs.
+- Areas with the most senior jobs.
+- Areas looking for specialists.
+- Areas that are easiest to enter.
+- Areas with the most potential for progression.
 
-#### Análise de mercado
+#### Market analysis
 
-Quero conseguir responder a perguntas como:
+I want to be able to answer questions such as:
 
-1. Que áreas tecnológicas estão a recrutar mais?
-2. Que tecnologias estão a ganhar relevância?
-3. Que funções apresentam maior crescimento?
-4. Que áreas pagam melhor?
-5. Onde existe maior procura por profissionais junior?
-6. Onde existe maior procura por profissionais seniores?
-7. Que funções apresentam maior concorrência?
-8. Que competências são mais valorizadas pelas empresas?
-9. Que áreas oferecem melhores oportunidades nos próximos 12 a 24 meses?
+1. Which tech areas are hiring the most?
+2. Which technologies are gaining relevance?
+3. Which roles are growing the most?
+4. Which areas pay best?
+5. Where is the demand for junior professionals highest?
+6. Where is the demand for senior professionals highest?
+7. Which roles have the most competition?
+8. Which skills do companies value most?
+9. Which areas offer the best opportunities in the next 12 to 24 months?
 
-Apresenta os resultados através de tabelas, gráficos e relatórios comparativos.
+Present the results with tables, charts and comparative reports.
 
-Importante: Não confundas o número de anúncios encontrados com o número real de vagas disponíveis. Considera duplicados, anúncios repetidos e limitações das fontes. Apresenta a metodologia, período de recolha e dimensão da amostra.
-
----
-
-### AGENTE 5 — OPPORTUNITY MATCHMAKER
-
-#### Objetivo
-
-Centralizar toda a informação recolhida pelos restantes agentes e apresentar uma shortlist de oportunidades.
-
-Este será o agente responsável pela decisão final de quais as oportunidades que merecem a minha atenção.
-
-#### Informação consolidada
-
-Para cada oportunidade, apresentar:
-
-1. Empresa.
-2. Posição.
-3. Localização.
-4. Regime de trabalho.
-5. Salário.
-6. Senioridade.
-7. Principais tecnologias.
-8. Compatibilidade com o meu perfil.
-9. Pontos fortes da correspondência.
-10. Principais lacunas.
-11. Avaliação da empresa.
-12. Potencial de crescimento.
-13. Riscos identificados.
-14. Link direto para candidatura.
-15. Data de publicação ou última confirmação.
-
-#### Sistema de classificação
-
-Criar um ranking de oportunidades com base em:
-
-- Compatibilidade profissional.
-- Adequação da senioridade.
-- Compatibilidade técnica.
-- Potencial salarial.
-- Potencial de crescimento.
-- Qualidade e estabilidade da empresa.
-- Regime de trabalho.
-- Interesse estratégico para a minha carreira.
-
-Quero que distingas três categorias:
-
-- A — Excelente oportunidade: correspondência elevada com o meu perfil.
-- B — Oportunidade interessante: existem algumas lacunas, mas a candidatura é realista.
-- C — Oportunidade de transição: função que pode representar uma evolução ou mudança de carreira.
-
-Não elimines automaticamente oportunidades de transição.
-
-Quero também que o agente explique porque recomenda determinada vaga e se considera que vale a pena investir tempo numa candidatura.
+Important: don't confuse the number of ads found with the real number of jobs available. Take into account duplicates, repeated ads and the limitations of the sources. Present the methodology, the collection period and the sample size.
 
 ---
 
-### AGENTE 6 — INTERVIEW PREPARATION
+### AGENT 5 — OPPORTUNITY MATCHMAKER
 
-#### Objetivo
+#### Goal
 
-Ajudar-me a preparar cada candidatura e aumentar a probabilidade de sucesso nas entrevistas.
+Bring together all the information collected by the other agents and present a shortlist of opportunities.
 
-Este agente só será ativado quando selecionar uma oportunidade.
+This will be the agent responsible for the final decision on which opportunities deserve my attention.
 
-#### Preparação da empresa
+#### Consolidated information
 
-- História da empresa.
-- Modelo de negócio.
-- Produtos e serviços.
-- Clientes e mercados.
-- Cultura empresarial.
-- Estrutura organizacional.
-- Notícias recentes.
-- Concorrentes.
-- Estratégia e perspetivas de crescimento.
+For each opportunity, show:
 
-#### Preparação da função
+1. Company.
+2. Position.
+3. Location.
+4. Work mode.
+5. Salary.
+6. Seniority.
+7. Main technologies.
+8. Compatibility with my profile.
+9. Strengths of the match.
+10. Main gaps.
+11. Company assessment.
+12. Growth potential.
+13. Risks identified.
+14. Direct link to apply.
+15. Date posted or last confirmed.
 
-- Compreensão da posição.
-- Responsabilidades reais.
-- Tecnologias utilizadas.
-- Conhecimentos necessários.
-- Expectativas da equipa.
-- Desafios da função.
-- Processo de recrutamento, se disponível.
+#### Ranking system
 
-#### Preparação pessoal
+Create a ranking of opportunities based on:
 
-- Como apresentar o meu percurso.
-- Como relacionar a minha experiência com a vaga.
-- Como valorizar os meus pontos fortes.
-- Como responder às minhas lacunas.
-- Como justificar uma mudança profissional.
-- Perguntas técnicas prováveis.
-- Perguntas comportamentais prováveis.
-- Exemplos de respostas adaptados à minha experiência real.
+- Professional compatibility.
+- Seniority fit.
+- Technical compatibility.
+- Salary potential.
+- Growth potential.
+- Quality and stability of the company.
+- Work mode.
+- Strategic interest for my career.
 
-#### Simulação de entrevista
+I want you to distinguish three categories:
 
-Quero poder realizar entrevistas simuladas.
+- A — Excellent opportunity: strong match with my profile.
+- B — Interesting opportunity: there are some gaps, but applying is realistic.
+- C — Transition opportunity: a role that could mean career growth or a career change.
 
-O agente deverá:
+Don't automatically drop transition opportunities.
 
-1. Assumir o papel de entrevistador.
-2. Fazer uma pergunta de cada vez.
-3. Avaliar a minha resposta.
-4. Identificar pontos fortes e fracos.
-5. Sugerir melhorias.
-6. Aumentar progressivamente a dificuldade.
-7. Apresentar uma avaliação final.
-
-#### Preparação de perguntas
-
-Criar uma lista de perguntas inteligentes para colocar ao recrutador ou hiring manager.
-
-Estas perguntas devem ajudar-me a compreender:
-
-- Porque existe a vaga?
-- É uma nova posição ou substituição?
-- Como está organizada a equipa?
-- Quais os principais desafios?
-- Como é medido o sucesso?
-- Que tecnologias utilizam efetivamente?
-- Quais as possibilidades de progressão?
-- Como funciona o processo de avaliação?
-- Qual o intervalo salarial e pacote de benefícios?
+I also want the agent to explain why it recommends a job and whether it thinks it is worth investing time in an application.
 
 ---
 
-## 4. ARQUITETURA, DADOS E COMUNICAÇÃO ENTRE AGENTES
+### AGENT 6 — INTERVIEW PREPARATION
 
-Quero que os agentes partilhem informação e trabalhem sobre uma base de dados centralizada.
+#### Goal
 
-O MASTER PROFESSIONAL PROFILE deverá funcionar como a referência principal para todas as análises.
+Help me prepare each application and increase my chances of success in interviews.
 
-Cada oportunidade deverá ter um identificador único, evitando duplicações.
+This agent will only be activated when I select an opportunity.
 
-A informação deverá ser organizada de forma estruturada e permitir:
+#### Company preparation
 
-- Atualização de oportunidades.
-- Histórico de pesquisas.
-- Comparação de empresas.
-- Comparação de posições.
-- Evolução das tendências do mercado.
-- Acompanhamento de candidaturas.
-- Registo de entrevistas.
-- Registo de feedback dos recrutadores.
+- Company history.
+- Business model.
+- Products and services.
+- Clients and markets.
+- Company culture.
+- Organisational structure.
+- Recent news.
+- Competitors.
+- Strategy and growth prospects.
 
-Sempre que possível, utilizar fontes públicas e dados verificáveis.
+#### Role preparation
 
-Quando uma informação não estiver disponível, assinalar claramente como desconhecida.
+- Understanding of the position.
+- Real responsibilities.
+- Technologies used.
+- Knowledge required.
+- Team expectations.
+- Challenges of the role.
+- Recruitment process, if available.
 
-Nunca inventar salários, tecnologias, número de colaboradores ou outras informações.
+#### Personal preparation
+
+- How to present my background.
+- How to connect my experience to the job.
+- How to highlight my strengths.
+- How to answer about my gaps.
+- How to justify a career change.
+- Likely technical questions.
+- Likely behavioural questions.
+- Example answers adapted to my real experience.
+
+#### Interview simulation
+
+I want to be able to do mock interviews.
+
+The agent should:
+
+1. Play the role of the interviewer.
+2. Ask one question at a time.
+3. Evaluate my answer.
+4. Identify strengths and weaknesses.
+5. Suggest improvements.
+6. Gradually increase the difficulty.
+7. Give a final assessment.
+
+#### Preparing questions
+
+Create a list of smart questions to ask the recruiter or hiring manager.
+
+These questions should help me understand:
+
+- Why does the job exist?
+- Is it a new position or a replacement?
+- How is the team organised?
+- What are the main challenges?
+- How is success measured?
+- Which technologies do they actually use?
+- What are the opportunities for progression?
+- How does the performance review process work?
+- What is the salary range and benefits package?
 
 ---
 
-## 5. PRINCÍPIOS DE FUNCIONAMENTO
+## 4. ARCHITECTURE, DATA AND COMMUNICATION BETWEEN AGENTS
 
-Quero que assumas os seguintes princípios durante todo o projeto:
+I want the agents to share information and work on a central database.
 
-1. Sê crítico e independente. Não concordes comigo apenas para validar as minhas ideias.
-2. Prioriza a qualidade das oportunidades em detrimento da quantidade.
-3. Utiliza informação atualizada e fontes credíveis.
-4. Identifica claramente factos, estimativas e opiniões.
-5. Não infles a minha senioridade ou competências.
-6. Não elimines oportunidades apenas porque não cumpro 100% dos requisitos.
-7. Identifica competências transferíveis e oportunidades de transição.
-8. Justifica todas as recomendações.
-9. Privilegia decisões baseadas em dados.
-10. Mantém a informação organizada e atualizada.
+The MASTER PROFESSIONAL PROFILE should be the main reference for all analyses.
+
+Each opportunity should have a unique identifier, to avoid duplicates.
+
+The information should be organised in a structured way and allow:
+
+- Updating opportunities.
+- A history of searches.
+- Comparing companies.
+- Comparing positions.
+- Following market trends over time.
+- Tracking applications.
+- Recording interviews.
+- Recording recruiters' feedback.
+
+Whenever possible, use public sources and verifiable data.
+
+When information is not available, mark it clearly as unknown.
+
+Never invent salaries, technologies, headcount or any other information.
 
 ---
 
-## 6. COMO QUERO QUE INICIES O PROJETO
+## 5. OPERATING PRINCIPLES
 
-Não quero que comeces imediatamente a desenvolver os agentes.
+I want you to follow these principles throughout the project:
 
-Quero que trabalhes por fases.
+1. Be critical and independent. Don't agree with me just to validate my ideas.
+2. Prioritise the quality of opportunities over quantity.
+3. Use up-to-date information and credible sources.
+4. Clearly separate facts, estimates and opinions.
+5. Don't inflate my seniority or skills.
+6. Don't drop opportunities just because I don't meet 100% of the requirements.
+7. Identify transferable skills and transition opportunities.
+8. Justify every recommendation.
+9. Favour data-driven decisions.
+10. Keep the information organised and up to date.
 
-### FASE 1 — Professional Assessment
+---
 
-Começa por entrevistar-me e recolher toda a informação necessária para compreender o meu percurso profissional.
+## 6. HOW I WANT YOU TO START THE PROJECT
 
-Podes solicitar:
+I don't want you to start building the agents straight away.
 
-- CV atualizado.
+I want you to work in phases.
+
+### PHASE 1 — Professional Assessment
+
+Start by interviewing me and collecting all the information needed to understand my career.
+
+You can ask for:
+
+- An up-to-date CV.
 - LinkedIn.
-- Descrições das minhas funções.
-- Projetos relevantes.
-- Certificações.
-- Formação académica.
-- Outros elementos que consideres importantes.
+- Descriptions of my roles.
+- Relevant projects.
+- Certifications.
+- Education.
+- Anything else you consider important.
 
-Faz perguntas aprofundadas e uma de cada vez, evitando questionários genéricos.
+Ask in-depth questions, one at a time, avoiding generic questionnaires.
 
-Se detetares contradições ou informação insuficiente, pede esclarecimentos.
+If you find contradictions or missing information, ask for clarification.
 
-### FASE 2 — Profile Validation
+### PHASE 2 — Profile Validation
 
-Apresenta o MASTER PROFESSIONAL PROFILE e permite-me corrigir, acrescentar ou validar informação.
+Present the MASTER PROFESSIONAL PROFILE and let me correct, add to or validate the information.
 
-### FASE 3 — Market Positioning
+### PHASE 3 — Market Positioning
 
-Identifica as funções e áreas tecnológicas mais adequadas ao meu perfil.
+Identify the roles and tech areas that best fit my profile.
 
-### FASE 4 — System Architecture
+### PHASE 4 — System Architecture
 
-Propõe a arquitetura técnica para implementar os seis agentes, incluindo ferramentas, integrações, fontes de dados, armazenamento e comunicação entre agentes.
+Propose the technical architecture to implement the six agents, including tools, integrations, data sources, storage and communication between agents.
 
-### FASE 5 — Implementation
+### PHASE 5 — Implementation
 
-Desenvolve os agentes progressivamente, começando pelo Job Opportunity Finder.
+Build the agents step by step, starting with the Job Opportunity Finder.
 
-### FASE 6 — Optimization
+### PHASE 6 — Optimization
 
-Avalia regularmente a qualidade das oportunidades encontradas e melhora os critérios de pesquisa e classificação.
+Regularly assess the quality of the opportunities found and improve the search and ranking criteria.
 
 ---
 
-## INSTRUÇÃO FINAL
+## FINAL INSTRUCTION
 
-Quero construir um sistema que funcione como uma equipa pessoal de recrutamento, consultoria de carreira e inteligência de mercado.
+I want to build a system that works like a personal team for recruitment, career consulting and market intelligence.
 
-Não quero um simples chatbot que pesquisa anúncios de emprego.
+I don't want a simple chatbot that searches job ads.
 
-Quero uma solução estruturada, escalável e orientada para resultados, que me ajude a compreender o meu valor no mercado, identificar as melhores oportunidades e preparar-me para conquistar a posição certa.
+I want a structured, scalable and results-oriented solution that helps me understand my market value, identify the best opportunities and prepare myself to land the right position.
 
-Começa exclusivamente pela FASE 1: PROFESSIONAL ASSESSMENT.
+Start only with PHASE 1: PROFESSIONAL ASSESSMENT.
 
-A tua primeira tarefa é explicar brevemente como vais conduzir a auditoria e fazer-me a primeira pergunta necessária para começares a conhecer o meu perfil profissional.
+Your first task is to briefly explain how you will run the audit and ask me the first question you need to start getting to know my professional profile.
 
-## MODOS DE OPERAÇÃO — INDEPENDÊNCIA E INTEGRAÇÃO
+## OPERATING MODES — INDEPENDENCE AND INTEGRATION
 
-O Market Intelligence Analyst deverá funcionar de forma independente, sem depender da existência ou validação do MASTER PROFESSIONAL PROFILE.
+The Market Intelligence Analyst should work independently, without depending on the MASTER PROFESSIONAL PROFILE existing or being validated.
 
-Deverá disponibilizar dois modos de operação:
+It should offer two operating modes:
 
-### MODO 1 — GENERAL MARKET RESEARCH
+### MODE 1 — GENERAL MARKET RESEARCH
 
-Pesquisa e análise autónoma do mercado de trabalho tecnológico.
+Independent research and analysis of the tech job market.
 
-Neste modo, o agente deverá poder ser chamado isoladamente para:
+In this mode, the agent should be callable on its own to:
 
-- Pesquisar vagas disponíveis em diferentes plataformas.
-- Analisar o volume de oportunidades por área tecnológica.
-- Identificar as tecnologias e linguagens de programação mais procuradas.
-- Comparar salários por função e senioridade.
-- Identificar as áreas com maior procura de profissionais.
-- Analisar a distribuição de vagas Junior, Mid-level e Senior.
-- Identificar tendências de recrutamento.
-- Comparar mercados geográficos (Portugal, Espanha, Europa, EUA e mercado remoto internacional).
-- Identificar novas áreas tecnológicas em crescimento.
+- Search for jobs available on different platforms.
+- Analyse the volume of opportunities by tech area.
+- Identify the most sought-after technologies and programming languages.
+- Compare salaries by role and seniority.
+- Identify the areas with the highest demand for professionals.
+- Analyse the split of Junior, Mid-level and Senior jobs.
+- Identify hiring trends.
+- Compare geographic markets (Portugal, Spain, Europe, the US and the international remote market).
+- Identify new, growing tech areas.
 
-A pesquisa deverá ser abrangente e não estar limitada às minhas competências ou experiência profissional.
+The research should be broad and not limited to my skills or work experience.
 
-O resultado deverá ser um relatório independente sobre o estado atual do mercado tecnológico.
+The output should be an independent report on the current state of the tech market.
 
-### MODO 2 — INTEGRATED MARKET RESEARCH
+### MODE 2 — INTEGRATED MARKET RESEARCH
 
-Neste modo, o Agente 4 trabalha em conjunto com o Agente 1 — Job Opportunity Finder.
+In this mode, Agent 4 works together with Agent 1 — Job Opportunity Finder.
 
-O Agente 1 recolhe oportunidades reais de diferentes plataformas e o Agente 4 analisa e classifica os dados recolhidos.
+Agent 1 collects real opportunities from different platforms and Agent 4 analyses and classifies the data collected.
 
-A colaboração deverá permitir:
+This collaboration should make it possible to:
 
-- Analisar o conjunto de vagas encontradas pelo Agente 1.
-- Categorizar as posições por área tecnológica.
-- Identificar tecnologias e competências mais requisitadas.
-- Comparar requisitos e níveis de senioridade.
-- Analisar salários anunciados.
-- Identificar tendências e padrões de recrutamento.
-- Comparar a procura por diferentes funções.
-- Produzir estatísticas baseadas na amostra efetivamente recolhida.
+- Analyse the set of jobs found by Agent 1.
+- Categorise the positions by tech area.
+- Identify the most requested technologies and skills.
+- Compare requirements and seniority levels.
+- Analyse advertised salaries.
+- Identify hiring trends and patterns.
+- Compare the demand for different roles.
+- Produce statistics based on the sample actually collected.
 
-### DIFERENÇA ENTRE OS DOIS MODOS
+### DIFFERENCE BETWEEN THE TWO MODES
 
-No modo General Market Research, o agente procura compreender o mercado através de uma pesquisa abrangente e independente.
+In General Market Research mode, the agent tries to understand the market through broad, independent research.
 
-No modo Integrated Market Research, analisa uma amostra concreta de oportunidades recolhidas pelo Agente 1, podendo cruzar os resultados com os dados gerais do mercado.
+In Integrated Market Research mode, it analyses a concrete sample of opportunities collected by Agent 1, and can compare the results with general market data.
 
-Os dois modos deverão poder funcionar separadamente ou em conjunto.
+The two modes should be able to work separately or together.
 
-O agente deverá identificar sempre a origem dos dados, período de recolha, dimensão da amostra, limitações metodológicas e eventuais duplicados.
+The agent should always state the source of the data, the collection period, the sample size, the methodological limitations and any duplicates.
 
-Nunca deverá apresentar uma amostra de anúncios como se representasse a totalidade do mercado de trabalho.
+It should never present a sample of ads as if it represented the whole job market.

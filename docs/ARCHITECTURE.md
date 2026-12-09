@@ -1,331 +1,334 @@
-# Arquitetura do sistema
+# System architecture
 
-> **Versão:** 1.0 — **validada pelo utilizador**, exceto a secção 10 (pagamento do LLM, por decidir antes do A3) · **Data:** 23/11/2026
-> As decisões principais estão registadas em `docs/DECISIONS.md` (D-003 a D-008).
+> **Version:** 1.1 · **Date:** 23/11/2026, updated for the shareable copy (v1)
+> The main decisions are recorded in `docs/DECISIONS.md`.
 
 ---
 
-## 1. Visão geral
+## 1. Overview
 
-O sistema é composto por um **orchestrator** e seis **agentes** especializados. Todos usam o **MASTER PROFESSIONAL PROFILE** (`profile/MASTER_PROFILE.md`) como referência principal e partilham informação através de uma **base de dados local** (`data/`).
+The system is made of an **orchestrator** and six specialised **agents**. They all use the **MASTER PROFESSIONAL PROFILE** (`profile/MASTER_PROFILE.md`) as their main reference and share information through a **local database** (`data/`).
 
-| Componente | Pasta | Papel | Usa LLM? |
+| Component | Folder | Role | Uses an LLM? |
 |---|---|---|---|
-| Orchestrator | `agents/orchestrator/` | Arranca e coordena o pipeline | **Não** (D-001) |
-| A1 — Job Opportunity Finder | `agents/a1_job_finder/` | Recolhe vagas, elimina duplicados e dá uma primeira pontuação | **Não**, na primeira versão (ver 4.1) |
-| A2 — Company Intelligence | `agents/a2_company_intel/` | Investiga as empresas das vagas que passam o filtro | Sim, com pesquisa web |
-| A3 — Job Intelligence | `agents/a3_job_intel/` | Analisa cada vaga e calcula a compatibilidade (0–100) | Sim |
-| A4 — Market Intelligence Analyst | `agents/a4_market_intel/` | Estatísticas e tendências do mercado | Estatísticas em código; relatório com LLM |
-| A5 — Opportunity Matchmaker | `agents/a5_matchmaker/` | Junta tudo e produz a shortlist (A/B/C) | Pontuação em código; justificação com LLM |
-| A6 — Interview Preparation | `agents/a6_interview_prep/` | Prepara a candidatura e faz entrevistas simuladas | Sim |
+| Orchestrator | `agents/orchestrator/` | Starts and coordinates the pipeline | **No** (D-001) |
+| A1 — Job Opportunity Finder | `agents/a1_job_finder/` | Collects jobs, removes duplicates and gives a first score | **No** (see 4.1) |
+| A2 — Company Intelligence | `agents/a2_company_intel/` | Researches the companies of the jobs worth applying to | Yes, with web search |
+| A3 — Job Intelligence | `agents/a3_job_intel/` | Analyses each job and calculates the compatibility (0–100) | Yes |
+| A4 — Market Intelligence Analyst | `agents/a4_market_intel/` | Market statistics and trends | Statistics in code; report written by the LLM |
+| A5 — Opportunity Matchmaker | `agents/a5_matchmaker/` | Brings it all together and produces the shortlist (A/B/C) | Score in code; explanation by the LLM |
+| A6 — Interview Preparation | `agents/a6_interview_prep/` | Prepares the application and runs mock interviews | Yes |
 
-**Princípio geral:** o que pode ser feito com regras fixas (filtrar, contar, ordenar, eliminar duplicados) é feito em **código normal**. O LLM só entra onde é preciso **ler e interpretar texto** (anúncios, notícias, relatórios, entrevistas). Isto torna o sistema mais barato, mais previsível e mais fácil de verificar.
+**General principle:** anything that fixed rules can do (filter, count, sort, remove duplicates) is done in **ordinary code**. The LLM only comes in where it needs to **read and interpret text** (ads, news, reports, interviews). This makes the system cheaper, more predictable and easier to check.
 
 ---
 
-## 2. Pipeline semanal
+## 2. Weekly pipeline
 
-O pipeline é **arrancado manualmente pelo utilizador** (decisão D-008), idealmente uma vez por semana, por exemplo à segunda-feira. Há duas formas de o arrancar:
-- **Agora:** um comando no terminal (`python -m agents.orchestrator.run_weekly`) ou um atalho com duplo clique (`run_weekly.bat`).
-- **Quando a app existir:** um botão "Correr pesquisa". A app mostra também há quantos dias foi a última execução, para servir de lembrete.
+The pipeline is **started by hand by the user** (decision D-008), ideally once a week. There are three ways to start it:
+- a command in the terminal (`python -m agents.orchestrator.run_weekly`);
+- a double-click shortcut (`run_weekly.bat`);
+- the **Run search now** button on the app's **Runs** page. The app also shows how many days ago the last run was, as a reminder.
 
-Quando é arrancado, o orchestrator executa:
+When it starts, the orchestrator runs, **one after the other** (D-012):
 
-1. **A1** recolhe as oportunidades, elimina duplicados e aplica o pré-filtro.
-2. Depois correm, **um a seguir ao outro** (D-012):
-   - **A3** (vagas novas);
-   - **A2** (só as empresas das tuas candidaturas e das melhores vagas analisadas pelo A3);
-   - **A4** (mercado, em modo *Integrated Market Research*, sobre **todas** as vagas recolhidas, incluindo as filtradas).
-3. No fim corre o **A5**, que produz a shortlist.
+1. **A1** collects the opportunities, removes duplicates and applies the pre-filter.
+2. **A3** analyses the best new jobs.
+3. **A2** researches only the companies of your applications and of the best jobs analysed by A3.
+4. **A4** analyses the market (*Integrated Market Research* mode) over **all** the jobs collected, including the filtered ones.
+5. **A5** produces the shortlist.
 
-O **A6 não faz parte do pipeline semanal**. Só é ativado quando o utilizador escolhe uma oportunidade na app.
+**A6 is not part of the weekly pipeline.** It only runs when the user picks an opportunity in the app.
 
 ```mermaid
 flowchart LR
-    S([Arranque manual<br/>pelo utilizador]) --> O[Orchestrator<br/>determinístico]
+    S([Started by hand<br/>by the user]) --> O[Deterministic<br/>orchestrator]
     O --> A1[A1 Job Finder]
     A1 --> A3[A3 Job Intel]
     A3 --> A2[A2 Company Intel]
     A2 --> A4[A4 Market Intel]
     A4 --> A5[A5 Matchmaker]
     A5 --> SL[(Shortlist)]
-    SL --> APP[App local]
-    APP -- utilizador escolhe vaga --> A6[A6 Interview Prep]
+    SL --> APP[Local app]
+    APP -- user picks a job --> A6[A6 Interview Prep]
 ```
 
-Versão em texto (caso o diagrama não seja apresentado):
+Text version (in case the diagram is not shown):
 
 ```
-Arranque manual ─> A1 ─> A3 ─> A2 ─> A4 ─> A5 ─> Shortlist ─> App ─(escolha do utilizador)─> A6
+Start ─> A1 ─> A3 ─> A2 ─> A4 ─> A5 ─> Shortlist ─> App ─(user's choice)─> A6
 ```
 
-**Se um agente falhar:** o orchestrator tenta de novo (até 2 vezes). Se continuar a falhar, regista o erro em `logs/` e na tabela `runs`, e o pipeline continua com o que houver. O A5 assinala na shortlist a informação em falta (por exemplo, "empresa não analisada"), em vez de a inventar.
-
-> **Estado atual (MVP, 2026-11-23):** `agents/orchestrator/run_weekly.py` corre **A1 → A3 → A5, em sequência**. O A2 e o A4 entram mais tarde.
-> - Ainda **não repete** os passos que falham. Cada fonte e cada vaga já tratam os seus próprios erros, e uma nova tentativa no A3 gastaria mais do limite da subscrição.
-> - **Se o A1 falhar**, a execução fica `failed` e para, porque não há nada para analisar.
-> - **Qualquer outro problema** deixa a execução `partial` e o pipeline continua. Exemplos: uma fonte em baixo, uma análise que falhou, o limite da subscrição atingido ou as explicações do A5 em falta.
-> - O A3 analisa no máximo `--a3-limit` vagas por execução (10 por omissão). As restantes ficam para a execução seguinte.
-> - O resumo é impresso e guardado em `logs/run_<N>.log`.
+**If something fails:**
+- The orchestrator does **not retry** failed steps. Each source and each job already handles its own errors, and retrying in A3 would use more of the subscription's limit.
+- **If A1 fails**, the run is marked `failed` and stops, because there is nothing to analyse.
+- **Any other problem** marks the run `partial` and the pipeline carries on. Examples: a source is down, an analysis failed, the subscription limit was reached or A5's explanations are missing.
+- A5 marks missing information in the shortlist (for example, "company not researched yet") instead of inventing it.
+- A3 analyses at most `--a3-limit` jobs per run (10 by default) and A2 at most `--a2-limit` companies (3 by default). The rest wait for the next run.
+- The summary is printed and saved in `logs/run_<N>.log`.
 
 ---
 
-## 3. Tecnologias
+## 3. Technologies
 
-| Camada | Escolha | Porquê (em linguagem simples) |
+| Layer | Choice | Why (in plain language) |
 |---|---|---|
-| Linguagem | **Python 3.12+** | Fácil de aprender e com boas bibliotecas para dados |
-| LLM | **API da Anthropic** (Claude), com a biblioteca oficial `anthropic` | Fecha a lacuna "uso direto de APIs de LLMs". Sem frameworks intermédias (D-003) |
-| Modelo | `claude-opus-5-5` por omissão | O modelo atual recomendado. A troca por um modelo mais barato em tarefas simples é uma decisão tua (ver 7) |
-| Respostas estruturadas | **Structured outputs** + **Pydantic** | O LLM devolve JSON validado contra um modelo de dados, em vez de texto livre. Evita respostas mal formatadas |
-| Pesquisa web | Ferramentas `web_search` / `web_fetch` da própria API | A2, A4 (modo geral) e A6 pesquisam na web sem termos de construir um motor de pesquisa |
-| Base de dados | **SQLite** (um ficheiro: `data/career.db`) | Não precisa de servidor, vem incluído no Python e serve para praticar SQL (D-004) |
-| Pedidos HTTP às plataformas de vagas | `httpx` | Biblioteca simples para chamar as APIs de emprego |
-| Estatísticas (A4) | `pandas` | Contagens, médias e tabelas |
-| App local | **Streamlit** | Interfaces web escritas só em Python, sem HTML nem JavaScript (D-007) |
-| Arranque do pipeline | **Manual** (comando, atalho `.bat` ou botão na app) | Preferência do utilizador: controlo sobre quando corre e quanto gasta (D-008) |
-| Segredos | Ficheiro `.env` + `python-dotenv` | As chaves ficam fora do Git (regra 2 do CLAUDE.md) |
-| Testes | `pytest` | Verificar, sem gastar dinheiro em API, que o código faz o que deve |
+| Language | **Python 3.12+** | Easy to learn, with good libraries for data |
+| LLM | **Claude**, through **Claude Code** in non-interactive mode (`claude -p`) with the Pro subscription | No extra cost beyond the subscription (D-009). No agent frameworks in between (D-003) |
+| Model | Claude Code's `opus` alias (the latest Opus model) | Changing to a cheaper model for simple tasks is your decision (see 7) |
+| Structured responses | **JSON schema** + **Pydantic** | The LLM returns JSON validated against a data model, instead of free text. This avoids badly formatted answers |
+| Web search | Claude Code's `WebSearch` / `WebFetch` tools | A2 and A4 (general mode) search the web without us building a search engine. Only these agents get web tools (D-012) |
+| Database | **SQLite** (one file: `data/career.db`) | No server needed, included with Python, and good for practising SQL (D-004) |
+| HTTP requests to job platforms | `httpx` | A simple library for calling the job APIs |
+| Statistics (A4) | `pandas` | Counts, averages and tables |
+| Local app | **Streamlit** | Web interfaces written only in Python (D-007) |
+| Starting the pipeline | **By hand** (command, `.bat` shortcut or button in the app) | The user controls when it runs and how much it uses (D-008) |
+| Secrets | `.env` file + `python-dotenv` | Keys stay out of Git (rule 2 in CLAUDE.md) |
+| Tests | `pytest` | Check that the code does what it should, without spending any of the usage limit |
 
-**Considerado e não escolhido:**
-- **Managed Agents da Anthropic** (agentes alojados pela Anthropic): é a opção indicada para agentes que decidem sozinhos os passos durante muito tempo. Aqui o fluxo é fixo (D-001) e cada agente faz uma tarefa bem delimitada. Além disso, cobra o tempo de sessão para além dos tokens, e esconderia precisamente a parte que queres aprender.
-- **LangChain, CrewAI e outras frameworks de agentes:** acrescentam uma camada de abstração que dificulta perceber o que se passa. Para um principiante, a API direta é mais clara. Podemos reavaliar mais tarde.
+**Considered and not chosen:**
+- **Anthropic's Managed Agents** (agents hosted by Anthropic): the right option for agents that decide their own steps over a long time. Here the flow is fixed (D-001) and each agent does a well-defined task. It also charges for session time on top of tokens, and it would hide exactly the part we wanted to learn.
+- **LangChain, CrewAI and other agent frameworks:** they add a layer of abstraction that makes it harder to see what is going on. For a beginner, calling the model directly is clearer. This can be reconsidered later.
 
 ---
 
-## 4. Desenho de cada agente
+## 4. Design of each agent
 
 ### 4.1. A1 — Job Opportunity Finder
 
-**Fontes** (D-005: só APIs oficiais ou públicas; nada de scraping que viole os termos das plataformas)
+**Sources** (D-005: only official or public APIs; no scraping that breaks the platforms' terms)
 
-O A1 procura vagas novas **de qualquer empresa**. Há dois tipos de fonte:
-- **Pesquisa aberta** (o essencial): procura por palavras-chave e títulos em plataformas com vagas de muitas empresas. Encontra empresas que o utilizador nem conhecia.
-- **Empresas-alvo** (complemento): acompanha diretamente as páginas de carreiras de empresas escolhidas pelo utilizador. Serve para apanhar vagas que só aparecem no site da empresa (comum nos fornecedores de IA para CX) e para as ver logo que saem.
+A1 looks for new jobs **at any company**. There are two kinds of source:
+- **Open search** (the core): searches by keywords and titles on platforms with jobs from many companies. It finds companies the user did not even know.
+- **Target companies** (a complement): follows the careers pages of companies chosen by the user. It catches jobs that only appear on the company's own site and sees them as soon as they are posted.
 
-| Fonte | Tipo | Acesso | Cobertura | Estado |
+| Source | Type | Access | Coverage | Status |
 |---|---|---|---|---|
-| **ITJobs.pt** | Pesquisa aberta | API oficial, com chave (é preciso pedi-la) | Portugal, setor tecnológico | ✅ Usar — pedir a chave já |
-| **Himalayas** | Pesquisa aberta | API pública gratuita, com filtro `country=Portugal` | Vagas remotas internacionais que aceitam candidatos em Portugal (~800 por semana) | ✅ Em uso desde 2026-11-23. Pede pausas entre pedidos (bloqueia com o erro 429 se forem demasiado seguidos) |
-| **Working Nomads** | Pesquisa aberta | API pública oficial (`/api/exposed_jobs/`), sem chave | Só as cerca de 40 vagas remotas mais recentes, de todas as regiões (cerca de 8 por semana); a região vem em texto livre | ✅ Em uso desde 2026-11-23. Comparado com o Himalayas: só 2 em 37 vagas eram repetidas. O serviço de pesquisa interno do site **não** é usado, porque não é uma API oficial (D-005) |
-| **RemoteOK / Remotive** | Pesquisa aberta | APIs públicas gratuitas | Vagas remotas internacionais | ⏸️ Não usadas na V1: em 2026-11-23, a API gratuita do Remotive tinha só 16 vagas (com 24 h de atraso) e o RemoteOK é sobretudo dos EUA |
-| **Pesquisa web pelo LLM** | Pesquisa aberta | Ferramenta `web_search` do Claude: procura vagas recentes por função e local, e o resultado é verificado antes de entrar na base de dados | Toda a web indexada, incluindo anúncios publicados no LinkedIn e no Indeed (encontrados através do motor de pesquisa, sem automatizar esses sites) | ⏸️ Depende da decisão sobre o LLM (secção 10); a avaliar depois do A3 |
-| **API de agregador de vagas** (baseada no Google for Jobs) | Pesquisa aberta | Serviço pago, com chave | Agrega vários sites de emprego | ⏸️ Avaliar preço, termos e cobertura de Portugal |
-| **Greenhouse / Lever / Ashby** | Empresas-alvo | APIs públicas dos *job boards*, sem chave | Páginas de carreiras de empresas concretas | ✅ Usar, com uma **lista de empresas-alvo** mantida pelo utilizador. Que sistema usa cada empresa é **desconhecido** até se verificar |
-| **Alertas do LinkedIn no Gmail** | Pesquisa aberta | API oficial do Gmail, só de leitura e só uma etiqueta (D-010) | As vagas dos alertas que o utilizador configurou no LinkedIn (211 em 14 dias). Trazem título, empresa, local e link, **sem o texto do anúncio** | ✅ Em uso desde 2026-12-03. O A3 só as analisa depois de o utilizador colar o texto na app |
-| **Importação manual** | Manual | O utilizador cola o link ou o texto de uma vaga na app | Qualquer site (LinkedIn, Indeed, Glassdoor...) | ✅ Usar |
-| **LinkedIn / Indeed / Glassdoor (automático)** | — | Sem API pública; o LinkedIn proíbe a recolha automática | — | ❌ Não usar (D-005) |
-| **Landing.jobs** | Pesquisa aberta | Não encontrei API oficial | Portugal | ⏸️ Verificar na Fase 5 (RSS ou alertas por email); até lá, manual |
-| **Adzuna** | Pesquisa aberta | API oficial | Não encontrei evidência de que cubra Portugal | ⏸️ Verificar na Fase 5 |
+| **ITJobs.pt** | Open search | Official API, with a key (you have to request it) | Portugal, tech sector | ✅ In use |
+| **Himalayas** | Open search | Free public API, filtered with `country=Portugal` | International remote jobs that accept candidates in Portugal (~800 a week) | ✅ In use. Needs pauses between requests (it blocks with error 429 if they are too close together) |
+| **Working Nomads** | Open search | Official public API (`/api/exposed_jobs/`), no key | Only the ~40 most recent remote jobs, from all regions (~8 a week); the region is free text | ✅ In use. Compared with Himalayas, only 2 of 37 jobs were duplicates. The site's internal search service is **not** used, because it is not an official API (D-005) |
+| **RemoteOK / Remotive** | Open search | Free public APIs | International remote jobs | ⏸️ Not used in V1: in Nov 2026, Remotive's free API had only 16 jobs (24 h delayed) and RemoteOK is mostly US jobs |
+| **Web search by the LLM** | Open search | Claude's web search: looks for recent jobs by role and location, and the result is checked before it enters the database | The whole indexed web, including ads published on LinkedIn and Indeed (found through the search engine, without automating those sites) | ⏸️ To evaluate |
+| **Job aggregator API** (based on Google for Jobs) | Open search | Paid service, with a key | Aggregates several job sites | ⏸️ Check price, terms and coverage of Portugal |
+| **Greenhouse / Ashby / SmartRecruiters** | Target companies | Public job board APIs, no key | Careers pages of specific companies | ✅ In use, with a **list of target companies** kept by the user (`config/target_companies.toml`). Which system each company uses is **unknown** until checked |
+| **LinkedIn alerts in Gmail** | Open search | Official Gmail API, read-only and only one label (D-010) | The jobs in the alerts the user set up on LinkedIn (211 in 14 days in the author's test). They include title, company, location and link, **without the text of the ad** | ✅ In use. A3 only analyses them after the user pastes the text into the app |
+| **Manual import** | Manual | The user pastes the link and text of a job into the app | Any site (LinkedIn, Indeed, Glassdoor...) | ✅ In use |
+| **LinkedIn / Indeed / Glassdoor (automated)** | — | No public API; LinkedIn forbids automated collection | — | ❌ Not used (D-005) |
+| **Landing.jobs** | Open search | No official API found | Portugal | ⏸️ To check (RSS or email alerts); until then, manual |
+| **Adzuna** | Open search | Official API | No evidence found that it covers Portugal | ⏸️ To check |
 
-⚠️ **Limitação da V1:** as vagas do LinkedIn vêm só dos alertas por email, sem o texto do anúncio. Tirando essas, a pesquisa aberta em Portugal depende sobretudo do ITJobs, que é focado em tecnologia. Funções de CX e suporte publicadas noutros sites podem escapar. As duas fontes "⏸️ a avaliar" de pesquisa aberta existem para fechar esta lacuna.
+⚠️ **V1 limitation:** LinkedIn jobs only come from the email alerts, without the text of the ad. Apart from those, the open search in Portugal relies mostly on ITJobs, which focuses on tech. CX and support roles published on other sites can be missed. The two "⏸️ to evaluate" open search sources exist to close this gap.
 
-**Como funciona**
-1. Cada fonte tem um pequeno "adaptador" (`sources/itjobs.py`, `sources/greenhouse.py`...) que converte o formato dessa fonte num **formato comum** de vaga.
-2. **Identificador único e duplicados** (`normalize.py`, `store.py`):
-   - Cada vaga recebe uma chave legível, *empresa | título | local*, por exemplo `devoteam|data scientist|lisboa`.
-   - As três partes são normalizadas: minúsculas, sem acentos, sem sufixos legais ("Lda.", "Inc.") e sem marcas como "(m/f)" ou "- Remote".
-   - O **local** é "remote" nas vagas remotas e a cidade principal nas restantes, porque cada fonte escreve a localização de forma diferente.
-   - A mesma vaga encontrada em duas fontes fica **um só registo**, com duas origens em `job_sources`. A segunda fonte preenche o que faltava na primeira (por exemplo, a descrição).
-3. **Consultoras:** a empresa é marcada como consultora se estiver na lista de empresas conhecidas (`config/prefilter.toml` e as empresas-alvo) ou se o anúncio usar uma frase clara, como "our client" ou "para um cliente". Frases vagas ("on behalf of", "outsourcing") não chegam. O caso duvidoso fica **desconhecido** (NULL).
-4. **Pré-filtro e primeira pontuação** (`prefilter.py`, em código, sem LLM). As regras estão em `config/prefilter.toml`, que o utilizador pode alterar, e vêm do MASTER_PROFILE (secções 8 e 13).
-   - **Nível da função** pelo título, incluindo títulos em português e a regra de *Support Operations*.
-   - **Exclusões:**
-     - ML Engineer, Data Engineer e Data Scientist;
-     - híbrido ou presencial fora da zona de Lisboa e Setúbal;
-     - vagas remotas só para outras regiões (por exemplo, "USA only");
-     - títulos que pedem uma língua fora do perfil (por exemplo, "Danish speaking").
-   - **Títulos genéricos** ("Solutions Engineer", "Implementation Manager", "Technical Account Manager", "Product Owner"): só ficam com o nível se o anúncio tiver pelo menos 2 termos de IA, CX ou suporte. Esta regra foi acrescentada depois de o A3 ter dado 5–30/100 a 10 vagas destas.
-   - **Testes de software** (QA Engineer, QA ou test automation) são excluídos. "Support QA" não é excluído.
-   - **Vagas sem nível:** passam se o título tiver palavras de IA ou automação e o anúncio tiver pelo menos 2 palavras-chave do perfil, **exceto** se o título for de programação ou testes (*developer*, *engineer*, *QA*...).
-   - **Pontuação de 0 a 100**, para ordenar as vagas: pontos pelo nível, pelas palavras-chave do perfil e pelo regime de trabalho; penalização para títulos de júnior ou estágio.
-   - **Registo dos motivos:** cada vaga guarda os motivos da decisão em `jobs.prefilter_reasons`, para se poder rever à mão.
-   - **Voltar a aplicar a triagem:** `python -m agents.a1_job_finder.refilter` aplica as regras de novo às vagas já gravadas, sem as voltar a procurar.
-5. **Desde quando procurar:** desde o início da última execução bem-sucedida, com 24 h de margem, porque algumas fontes publicam com atraso. Na primeira execução, os últimos 14 dias.
+**How it works**
+1. Each source has a small "adapter" (`sources/itjobs.py`, `sources/greenhouse.py`...) that turns that source's format into a **common job format**.
+2. **Unique identifier and duplicates** (`normalize.py`, `store.py`):
+   - Each job gets a readable key, *company | title | location*, for example `acme|data scientist|lisboa`.
+   - The three parts are normalised: lower case, no accents, no legal suffixes ("Lda.", "Inc.") and no tags like "(m/f)" or "- Remote".
+   - The **location** is "remote" for remote jobs and the main city for the others, because each source writes the location differently.
+   - The same job found in two sources becomes **one record**, with two origins in `job_sources`. The second source fills in what the first one lacked (for example, the description).
+3. **Consultancies:** the company is marked as a consultancy if it is in the list of known companies (`config/prefilter.toml` and the target companies) or if the ad uses a clear phrase like "our client" or "para um cliente". Vague phrases ("on behalf of", "outsourcing") are not enough. Doubtful cases stay **unknown** (NULL).
+4. **Pre-filter and first score** (`prefilter.py`, in code, no LLM). The rules are in `config/prefilter.toml`, which the user can change, and come from the MASTER_PROFILE (sections 8 and 13). The example rules are the author's:
+   - **Role level** from the title, including Portuguese titles and a rule for *Support Operations*.
+   - **Exclusions:**
+     - ML Engineer, Data Engineer and Data Scientist;
+     - hybrid or on-site outside the area set in `prefilter.toml` (in the example, Lisbon and Setúbal);
+     - remote jobs only for other regions (for example, "USA only");
+     - titles that ask for a language not in the profile (for example, "Danish speaking").
+   - **Generic titles** ("Solutions Engineer", "Implementation Manager", "Technical Account Manager", "Product Owner"): they only keep their level if the ad has at least 2 AI, CX or support terms. This rule was added after A3 gave 5–30/100 to 10 jobs like these.
+   - **Software testing** (QA Engineer, QA or test automation) is excluded. "Support QA" is not.
+   - **Jobs with no level:** they pass if the title has AI or automation words and the ad has at least 2 keywords from the profile, **unless** the title is a programming or testing one (*developer*, *engineer*, *QA*...).
+   - **Score from 0 to 100**, to sort the jobs: points for the level, the profile keywords and the work mode; a penalty for junior or internship titles.
+   - **Reasons recorded:** each job keeps the reasons for the decision in `jobs.prefilter_reasons`, so it can be reviewed by hand.
+   - **Re-applying the pre-filter:** `python -m agents.a1_job_finder.refilter` applies the rules again to the jobs already saved, without searching again.
+5. **Search from when:** from the start of the last successful run, with a 24 h margin, because some sources publish late. On the first run, the last 14 days.
 
-> 💬 Porquê sem LLM no A1? Volume: o A1 pode ver centenas de vagas por semana. Uma regra em código é gratuita, instantânea e fácil de ajustar. O limite é posto **baixo** de propósito, para não perder oportunidades de transição; é o A3 quem faz a análise a sério.
+> 💬 Why no LLM in A1? Volume: A1 can see hundreds of jobs a week. A rule in code is free, instant and easy to adjust. The bar is set **low** on purpose, so transition opportunities are not lost; A3 does the real analysis.
 
 ### 4.2. A3 — Job Intelligence
-- **Uma chamada ao LLM por vaga**, através de `agents/common/llm.py` (`claude -p`, D-009).
-  - Recebe o **MASTER_PROFILE** e o anúncio e devolve um JSON validado com Pydantic (`agents/a3_job_intel/models.py`).
-  - O JSON separa os **factos** do anúncio (senioridade, regime, localização, línguas, salário e contrato) da **avaliação**: requisitos cumpridos, parciais ou não cumpridos, competências transferíveis, lacunas, dificuldades, sinais de alerta e pontuação de 0 a 100 com justificação.
-  - O salário só aparece se estiver no anúncio; caso contrário, fica `null`.
-  - O texto vem em português de Portugal.
-- **Ordem e limite:**
-  - analisa primeiro as vagas com melhor pontuação no pré-filtro;
-  - analisa no máximo `--limit` vagas por execução: `python -m agents.a3_job_intel.run --limit 2`;
-  - grava cada vaga logo a seguir a ser analisada;
-  - se o limite de uso da subscrição for atingido, para sem erro, e as vagas que faltam ficam para a execução seguinte.
-- **Custo medido** (2026-11-23, Opus): cerca de 13 000 tokens de entrada e 3 000 de saída por vaga, o equivalente a cerca de 0,12 $ na API paga. Com a subscrição Pro não tem custo extra, mas conta para o limite de uso.
-- **Cache:** as instruções e o MASTER_PROFILE ficam juntos nas instruções de sistema, que são iguais em todas as chamadas, por isso o Claude Code pode guardá-los em cache.
-- **Batch API:** não está disponível com a opção B (D-009). A análise faz-se uma vaga de cada vez.
-- **Chamada ao `claude` mais leve:** pasta temporária vazia, sem ferramentas, sem servidores MCP e sem skills. O custo fixo de cada chamada desce de cerca de 54 000 para cerca de 1 000 tokens.
+- **One LLM call per job**, through `agents/common/llm.py` (`claude -p`, D-009).
+  - It receives the **MASTER_PROFILE** and the ad and returns JSON validated with Pydantic (`agents/a3_job_intel/models.py`).
+  - The JSON separates the **facts** from the ad (seniority, work mode, location, languages, salary and contract) from the **assessment**: requirements met, partly met or not met, transferable skills, gaps, difficulties, red flags and a score from 0 to 100 with a justification.
+  - The salary only appears if it is in the ad; otherwise it is `null`.
+  - The text is written in English.
+- **Order and limit:**
+  - it analyses the jobs with the best pre-filter score first;
+  - it analyses at most `--limit` jobs per run: `python -m agents.a3_job_intel.run --limit 2`;
+  - it saves each job right after analysing it;
+  - if the subscription's usage limit is reached, it stops without an error, and the remaining jobs wait for the next run.
+- **Measured cost** (2026-11-23, Opus): about 13,000 input tokens and 3,000 output tokens per job, the equivalent of about $0.12 on the paid API. With the Pro subscription there is no extra cost, but it counts towards the usage limit.
+- **Cache:** the instructions and the MASTER_PROFILE go together in the system prompt, which is the same for every call, so Claude Code can cache them.
+- **Batch API:** not available with option B (D-009). Jobs are analysed one at a time.
+- **A lighter `claude` call:** an empty temporary folder, no tools, no MCP servers and no skills. The fixed cost of each call drops from about 54,000 to about 1,000 tokens.
 
 ### 4.3. A2 — Company Intelligence
-- Uma chamada por empresa, com `web_search` e `web_fetch` ativos. Devolve o relatório no formato definido no brief, com cada campo marcado como **facto (com fonte)**, **estimativa** ou **desconhecido**.
-- **Que empresas:** primeiro as das candidaturas ativas, depois as que têm vagas com compatibilidade ≥ 50. No máximo 3 por execução (`--a2-limit`).
-- Um "facto" sem link é marcado pelo código como **sem fonte**.
-- A **estabilidade** da empresa (boa, mista, preocupante ou desconhecida) entra no ranking do A5.
-- **Não recebe o perfil do utilizador** (D-012).
-- **Cache de empresas:** o relatório fica guardado; só volta a ser feito se tiver mais de 60 dias. Isto poupa dinheiro, porque muitas empresas repetem-se de semana para semana.
+- One call per company, with `WebSearch` and `WebFetch` turned on. It returns the report in the format set out in the brief, with each item marked as a **fact (with a source)**, an **estimate** or **unknown**.
+- **Which companies:** first those of active applications, then those with jobs with a compatibility ≥ 50. At most 3 per run (`--a2-limit`).
+- A "fact" without a link is marked by the code as **no source**.
+- The company's **stability** (good, mixed, concerning or unknown) counts in A5's ranking.
+- **It does not receive the user's profile** (D-012).
+- **Company cache:** the report is saved and only redone if it is more than 60 days old. This saves usage, because many companies come up week after week.
 
 ### 4.4. A4 — Market Intelligence Analyst
-- As áreas, a senioridade e as tecnologias são reconhecidas por regras em `config/market.toml`. Os alertas do LinkedIn, as importações manuais e as empresas-alvo ficam fora da amostra, porque foram escolhidos pelo utilizador.
-- **Modo Integrated (semanal):** as estatísticas (vagas por área, senioridade, tecnologias, salários anunciados) são calculadas em **Python com pandas** sobre a base de dados. O LLM só escreve a interpretação. Cada relatório indica sempre as fontes, o período, a dimensão da amostra e os duplicados removidos.
-- **Modo General (a pedido):** chamado manualmente na app ou na linha de comandos; usa `web_search`. Não depende do MASTER_PROFILE, como pede o brief.
-- Como os dados ficam guardados semana após semana, a **evolução ao longo do tempo** sai naturalmente da base de dados.
+- Areas, seniority and technologies are recognised by rules in `config/market.toml`. LinkedIn alerts, manual imports and target companies stay out of the sample, because they were chosen by the user.
+- **Integrated mode (weekly):** the statistics (jobs by area, seniority, technologies, salaries in the ads) are calculated in **Python with pandas** over the database. The LLM only writes the interpretation. Each report always states the sources, the period, the sample size and the duplicates removed.
+- **General mode (on request):** started by hand in the app or on the command line; uses web search. It does not depend on the MASTER_PROFILE, as the brief asks.
+- Because the data is kept week after week, the **evolution over time** comes naturally from the database.
 
 ### 4.5. A5 — Opportunity Matchmaker
-- **Ranking em código** (`agents/a5_matchmaker/ranking.py`), com os pesos em `config/ranking.toml`, para poderes ajustá-los na Fase 6. A pontuação final vai de 0 a 100 e é a soma ponderada de 7 componentes:
+- **Ranking in code** (`agents/a5_matchmaker/ranking.py`), with the weights in `config/ranking.toml`, so you can adjust them. The final score goes from 0 to 100 and is the weighted sum of 7 components:
 
-  | Componente | Peso | Como se calcula |
+  | Component | Weight | How it is calculated |
   |---|---|---|
-  | Compatibilidade | 0,40 | A pontuação dada pelo A3 |
-  | Interesse estratégico | 0,20 | Nível do perfil (60%) e peso da IA ou da automação na função (40%) |
-  | Senioridade | 0,10 | *mid* ou *senior* = 100 |
-  | Salário | 0,10 | Comparado com `target_min`, `target_max` e `minimum`. Só se converte o que é claramente anual e em euros; salário mensal, por hora ou noutra moeda conta como **desconhecido**, que é neutro (50 pontos) |
-  | Regime de trabalho | 0,10 | Remoto > híbrido > presencial |
-  | Empresa | 0,05 | Estabilidade segundo o A2 (neutro se ainda não foi investigada); consultoras ficam um pouco abaixo |
-  | Risco | 0,05 | Menos sinais de alerta = melhor |
+  | Compatibility | 0.40 | The score given by A3 |
+  | Strategic interest | 0.20 | Profile level (60%) and how central AI or automation is in the role (40%) |
+  | Seniority | 0.10 | *mid* or *senior* = 100 |
+  | Salary | 0.10 | Compared with `target_min`, `target_max` and `minimum`. Only clearly annual amounts in euros are converted; monthly, hourly or other-currency salaries count as **unknown**, which is neutral (50 points) |
+  | Work mode | 0.10 | Remote > hybrid > on-site |
+  | Company | 0.05 | Stability according to A2 (neutral if not researched yet); consultancies score a little lower |
+  | Risk | 0.05 | Fewer red flags = better |
 
-- **Categorias** (brief):
-  - **A:** compatibilidade ≥ 75 e Nível 1 ou 2.
-  - **B:** compatibilidade ≥ 50.
-  - **C:** Nível 3 (transição), com compatibilidade ≥ 40. O mínimo é mais baixo do que o da B, para não perder oportunidades de transição (D-011).
-  - As restantes vagas ficam fora da shortlist, mas a análise continua na base de dados.
-  - A shortlist tem no máximo 20 vagas, e só entram vagas vistas nas fontes nos últimos 30 dias.
-- **O LLM escreve a explicação** de cada recomendação: porquê, se vale a pena candidatar-se (sim, talvez ou não) e o próximo passo.
-  - É uma única chamada para a shortlist inteira, para poupar o limite.
-  - O LLM **não altera a ordem**. Se a chamada falhar, a shortlist é gravada na mesma, sem explicações.
-- **Resultado:**
-  - tabela `shortlist`, ligada à última execução; correr o A5 outra vez substitui a shortlist;
-  - relatório em Markdown em `data/reports/shortlist_<data>_run<N>.md`, fora do Git;
-  - comando: `python -m agents.a5_matchmaker.run`, ou com `--no-explain` para não usar o LLM.
+- **Categories** (brief):
+  - **A:** compatibility ≥ 75 and Level 1 or 2.
+  - **B:** compatibility ≥ 50.
+  - **C:** Level 3 (transition), with compatibility ≥ 40. The minimum is lower than B's, so transition opportunities are not lost (D-011).
+  - Other jobs stay out of the shortlist, but their analysis stays in the database.
+  - The shortlist has at most 20 jobs, and only jobs seen in the sources in the last 30 days.
+- **The LLM writes the explanation** of each recommendation: why, whether it is worth applying (yes, maybe or no) and the next step.
+  - It is a single call for the whole shortlist, to save usage.
+  - The LLM **does not change the order**. If the call fails, the shortlist is saved anyway, without explanations.
+- **Result:**
+  - the `shortlist` table, linked to the latest run; running A5 again replaces the shortlist;
+  - a Markdown report in `data/reports/shortlist_<date>_run<N>.md`, outside Git;
+  - command: `python -m agents.a5_matchmaker.run`, or with `--no-explain` to skip the LLM.
 
 ### 4.6. A6 — Interview Preparation
-- Ativado pela app quando escolhes uma vaga. Usa os relatórios do A2 e do A3 já guardados. **Não tem acesso à web**, porque recebe o perfil do utilizador (D-012).
-- **Entrevista simulada:** conversa com várias trocas na app (6 perguntas, uma de cada vez, com avaliação, dificuldade crescente e avaliação final). A conversa fica guardada na base de dados.
+- Started from the app when you pick a job. It uses the A2 and A3 reports already saved. **It has no web access**, because it receives the user's profile (D-012).
+- **Mock interview:** a conversation in the app (6 questions, one at a time, each with a score, increasing difficulty and a final assessment). The conversation is saved in the database.
 
 ---
 
-## 5. Dados
+## 5. Data
 
-### 5.1. Comunicação entre agentes
+### 5.1. How the agents communicate
 
-Os agentes **não comunicam diretamente entre si**. Cada agente lê o que precisa da base de dados e escreve lá o seu resultado. O orchestrator só passa o identificador da execução (`run_id`).
+The agents **do not talk to each other directly**. Each agent reads what it needs from the database and writes its result there. The orchestrator only passes the run identifier (`run_id`).
 
 ```
-A1 ──escreve──> jobs ──lê──> A3 ──escreve──> job_analyses ──lê──> A5
+A1 ──writes──> jobs ──read by──> A3 ──writes──> job_analyses ──read by──> A5
 ```
 
-Vantagens: cada agente pode ser testado e executado sozinho; se um falhar, os dados dos outros não se perdem; e há sempre histórico.
+Advantages: each agent can be tested and run on its own; if one fails, the others' data is not lost; and there is always a history.
 
-O **formato** de cada resultado é definido uma única vez, como modelo Pydantic, em `agents/common/models.py`. É esse mesmo modelo que valida a resposta do LLM e que é gravado na base de dados.
+The **format** of each result is defined once, as a Pydantic model. That same model validates the LLM's response and is what gets saved in the database.
 
-### 5.2. Tabelas (primeira versão)
+### 5.2. Tables
 
-| Tabela | Conteúdo | Escrita por |
+| Table | Contents | Written by |
 |---|---|---|
-| `runs` | Cada execução do pipeline: data, estado, erros, custo em tokens | Orchestrator |
-| `jobs` | Uma linha por vaga única (identificador, empresa, título, local, regime, texto, primeira pontuação, estado) | A1 |
-| `job_sources` | Onde cada vaga foi encontrada (fonte, link, data de publicação, data da última confirmação) | A1 |
-| `companies` | Uma linha por empresa | A1 / A2 |
-| `company_reports` | Relatórios do A2, com data | A2 |
-| `job_analyses` | Análises do A3 (JSON + pontuação) | A3 |
-| `market_reports` | Relatórios do A4 (modo, período, amostra) | A4 |
-| `shortlist` | Ranking semanal, **categoria da oportunidade** A/B/C (`opportunity_category` no código) e justificação | A5 |
-| `applications` | Acompanhamento das candidaturas (estado, datas, notas) | App (tu) |
-| `interviews` | Entrevistas reais e simuladas, com o feedback dos recrutadores | App / A6 |
+| `runs` | Each pipeline run: date, status, errors, token usage | Orchestrator |
+| `jobs` | One row per unique job (identifier, company, title, location, work mode, text, first score, status) | A1 |
+| `job_sources` | Where each job was found (source, link, posting date, date last confirmed) | A1 |
+| `companies` | One row per company | A1 / A2 |
+| `company_reports` | A2's reports, with a date | A2 |
+| `job_analyses` | A3's analyses (JSON + score) | A3 |
+| `market_reports` | A4's reports (mode, period, sample) | A4 |
+| `shortlist` | Weekly ranking, **opportunity category** A/B/C (`opportunity_category` in the code) and justification | A5 |
+| `applications` | Application tracking (status, dates, notes) | App (you) |
+| `interviews` | Mock interviews, with the feedback | App / A6 |
+| `interview_preps` | A6's interview preparations | A6 |
 
-### 5.3. Ficheiros
+### 5.3. Files
 
 ```
 agents/
-  common/            Código partilhado: base de dados, cliente do LLM, leitura do perfil, modelos Pydantic
+  common/            Shared code: database, LLM client, Pydantic models
   orchestrator/      run_weekly.py
-  a1_job_finder/     sources/ (um adaptador por fonte), dedup, prefilter
-  a2_ … a6_ …        Um módulo por agente, com os seus prompts
+  a1_job_finder/     sources/ (one adapter per source), dedup, prefilter
+  a2_ … a6_ …        One module per agent, with its prompts
 app/                 streamlit_app.py
-config/              Pesos do A5, lista de empresas-alvo, lista de consultoras (vai para o Git)
-data/                career.db, reports/ (fora do Git)
-logs/                Um ficheiro por execução (fora do Git)
-tests/               Testes com pytest
-.env                 Chaves reais (fora do Git) — ANTHROPIC_API_KEY, ITJOBS_API_KEY
+config/              A5 weights, target companies, pre-filter and market rules (in Git)
+data/                career.db, reports/ (outside Git)
+logs/                One file per run (outside Git)
+tests/               Tests with pytest
+.env                 Real keys (outside Git): ITJOBS_API_KEY, GMAIL_LABEL
 ```
 
 ---
 
-## 6. Segurança e privacidade
+## 6. Security and privacy
 
-- As chaves de API ficam só no `.env` (nunca no Git); o `.env.example` lista-as sem valores.
-- `data/` e `logs/` ficam fora do Git: contêm as tuas candidaturas e análises.
-- O MASTER_PROFILE é enviado à API da Anthropic em cada análise. É necessário para o sistema funcionar; convém saberes que isto acontece.
-- Os textos que vêm de anúncios e páginas web são tratados como **dados, nunca como instruções** para o LLM (proteção contra anúncios com texto malicioso).
+- API keys live only in `.env` (never in Git); `.env.example` lists them without values.
+- `data/`, `logs/`, `secrets/` and `profile/MASTER_PROFILE.md` stay out of Git: they contain your profile, applications and analyses.
+- The MASTER_PROFILE is sent to Claude in each A3, A5 and A6 call. The system needs it to work; you should know this happens.
+- Text from ads and web pages is treated as **data, never as instructions** for the LLM (protection against ads with malicious text).
+- Agents that search the web never see the profile, and agents that see the profile cannot search the web (D-012).
+- The app only opens on your own computer (`address = "localhost"` in `.streamlit/config.toml`).
 
 ---
 
-## 7. Custos (estimativa a confirmar na Fase 5)
+## 7. Costs
 
-📐 **Estimativa grosseira**, com base nos preços atuais do `claude-opus-5-5` (4 $ por milhão de tokens de entrada e 20 $ por milhão de tokens de saída; a leitura da cache custa 0,20 $ por milhão):
+With option B (D-009), the agents use the Claude Pro subscription, so there is **no extra cost**: each call counts towards the subscription's usage limit. That is why A3 and A2 have a limit per run.
 
-| Agente | Pressuposto | Ordem de grandeza por semana |
+For reference, this was the rough estimate if the system used the paid API (option A), at `claude-opus-5-5` prices ($4 per million input tokens and $20 per million output tokens; cache reads $0.20 per million):
+
+| Agent | Assumption | Order of magnitude per week |
 |---|---|---|
-| A1 | Sem LLM | 0 $ |
-| A3 | ~50 vagas, com cache e Batch | ~2–4 $ |
-| A2 | ~15 empresas novas, com pesquisa web | ~3–8 $ |
-| A4 | 1 relatório | <1 $ |
-| A5 | Justificações das ~20 vagas do topo | ~1 $ |
-| **Total semanal** | | **~6–14 $** (≈ 25–60 $ por mês) |
+| A1 | No LLM | $0 |
+| A3 | ~50 jobs, with cache and Batch | ~$2–4 |
+| A2 | ~15 new companies, with web search | ~$3–8 |
+| A4 | 1 report | <$1 |
+| A5 | Explanations for the top ~20 jobs | ~$1 |
+| **Weekly total** | | **~$6–14** (≈ $25–60 a month) |
 
-O A6 depende de quanto o usares (estimativa: 0,50–2 $ por preparação completa com entrevista simulada).
+A6 depends on how much you use it (estimate: $0.50–2 per full preparation with a mock interview).
 
-**Formas de baixar o custo, se quiseres** (decisão tua, não minha):
-- Usar um modelo mais barato (Claude Sonnet 5.5 ou Haiku 5.5) nas tarefas mais simples, como o A3 ou as justificações do A5, e medir se a qualidade se mantém.
-- Subir o limite do pré-filtro do A1 (menos vagas para o A3).
-- Analisar as empresas com menos frequência.
+**Ways to use less, if you want:**
+- Use a cheaper model (Claude Sonnet or Haiku) for simpler tasks, such as A3 or A5's explanations, and measure whether the quality holds.
+- Raise A1's pre-filter bar (fewer jobs for A3).
+- Research companies less often.
 
-O custo real de cada execução fica registado na tabela `runs`, para ser comparado com esta estimativa.
+The token usage of each run is recorded in the `runs` table.
 
 ---
 
-## 8. Ordem de implementação (Fase 5)
+## 8. Build order
 
-O objetivo é ter um **sistema mínimo a funcionar de ponta a ponta** e completá-lo depois.
+The goal was to have a **minimal system working end to end** first, and complete it afterwards.
 
-| Passo | O quê | Aprendes |
+| Step | What | What you learn |
 |---|---|---|
-| 0 | Instalar o Python, criar o ambiente virtual e as dependências; criar a base de dados | Python, pip, SQL básico |
-| 1 | **A1** com ITJobs + Greenhouse/Lever/Ashby + uma fonte remota; duplicados; pré-filtro | Pedidos HTTP, JSON, testes |
-| 2 | **A3** | API da Anthropic, structured outputs, cache |
-| 3 | **A5** simples (ranking + relatório em Markdown) | Lógica de pontuação |
-| 4 | **Orchestrator** + atalho de arranque | ⇒ **MVP: um comando gera a shortlist da semana** |
-| 5 | **A2** | Ferramentas de pesquisa web |
-| 6 | **A4** | pandas, estatística descritiva |
-| 7 | **App** Streamlit (shortlist, candidaturas, importação manual) | Interfaces |
-| 8 | **A6** | Conversas com várias trocas |
+| 0 | Install Python, create the virtual environment and dependencies; create the database | Python, pip, basic SQL |
+| 1 | **A1** with ITJobs + Greenhouse/Ashby + a remote source; duplicates; pre-filter | HTTP requests, JSON, tests |
+| 2 | **A3** | Calling an LLM, structured outputs, cache |
+| 3 | A simple **A5** (ranking + Markdown report) | Scoring logic |
+| 4 | **Orchestrator** + start shortcut | ⇒ **MVP: one command produces the week's shortlist** |
+| 5 | **A2** | Web search tools |
+| 6 | **A4** | pandas, descriptive statistics |
+| 7 | Streamlit **app** (shortlist, applications, manual import) | Interfaces |
+| 8 | **A6** | Multi-turn conversations |
 
 ---
 
-## 9. Validação (respostas do utilizador, 23/11/2026)
+## 9. Validation (user's answers, 23/11/2026)
 
-| Pergunta | Decisão |
+| Question | Decision |
 |---|---|
-| 1. Orçamento | O utilizador não quer ultrapassar o limite da subscrição Claude Pro. **Em aberto:** a subscrição Pro não inclui o uso da API (ver secção 10) |
-| 2. Nomes | **Aceite.** As funções passam a **Nível 1–4** (`role_tier`) e as oportunidades mantêm as **Categorias A/B/C** (`opportunity_category`) |
-| 3. Agendamento | **Arranque manual** pelo utilizador, em vez de automático (D-008 revista) |
-| 4. LinkedIn | **Sem automação** (D-005) |
+| 1. Budget | Stay within the Claude Pro subscription's limit. The Pro subscription does not include API usage (see section 10) |
+| 2. Names | **Accepted.** Roles use **Level 1–4** (`role_tier`) and opportunities keep the **Categories A/B/C** (`opportunity_category`) |
+| 3. Scheduling | **Started by hand** by the user, instead of automatically (D-008) |
+| 4. LinkedIn | **No automation** (D-005) |
 
-## 10. Como pagar o uso do LLM — decidido: opção B (D-009)
+## 10. How to pay for the LLM — decided: option B (D-009)
 
-> ✅ **Decisão de 2026-11-23:** opção B. Os agentes usam o Claude Code (`claude -p`) com a subscrição Pro. Ver D-009 em `DECISIONS.md`.
+> ✅ **Decision of 2026-11-23:** option B. The agents use Claude Code (`claude -p`) with the Pro subscription. See D-009 in `DECISIONS.md`.
 
-A subscrição **Claude Pro** cobre o claude.ai e o Claude Code. **Não inclui chamadas à API da Anthropic**, que são pagas à parte, na Claude Console, com créditos pré-pagos. Há duas opções:
+The **Claude Pro** subscription covers claude.ai and Claude Code. **It does not include calls to the Anthropic API**, which are paid separately, in the Claude Console, with prepaid credits. There were two options:
 
-| | **Opção A — API com créditos pré-pagos** | **Opção B — Claude Code em modo não interativo (usa a subscrição Pro)** |
+| | **Option A — API with prepaid credits** | **Option B — Claude Code in non-interactive mode (uses the Pro subscription)** |
 |---|---|---|
-| Custo extra | Sim. Com créditos pré-pagos e um limite mensal definido na Console, nunca se gasta mais do que o limite | Nenhum |
-| Limites | Os que definires | Os da subscrição Pro, **partilhados** com o uso normal do Claude e do Claude Code (incluindo o tempo em que estamos a construir o projeto) |
-| Aprendizagem | Uso direto da API, que é uma lacuna do perfil e um ponto forte para o portfólio | Menor: o Claude Code faz a ponte |
-| Funcionalidades | Structured outputs, cache e Batch API (−50%) | Menos controlo sobre o formato e o custo de cada chamada |
-| Alterações à arquitetura | Nenhuma | D-003 é revista: os agentes chamam o comando `claude` em vez da API |
-
+| Extra cost | Yes. With prepaid credits and a monthly limit set in the Console, you never spend more than the limit | None |
+| Limits | The ones you set | The Pro subscription's, **shared** with normal use of Claude and Claude Code |
+| Learning | Direct use of the API, a strong point for a portfolio | Less: Claude Code is the bridge |
+| Features | Structured outputs, cache and Batch API (−50%) | Less control over the format and cost of each call |
+| Changes to the architecture | None | D-003 is revised: the agents call the `claude` command instead of the API |

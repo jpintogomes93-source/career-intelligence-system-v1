@@ -1,94 +1,94 @@
-# MASTER PROFESSIONAL PROFILE — [O teu nome]
+# MASTER PROFESSIONAL PROFILE — [Your name]
 
-> **Versão:** 1.0 · **Data:** [dd/mm/aaaa] · **Fontes:** entrevista de carreira, CV, LinkedIn
+> **Version:** 1.0 · **Date:** [dd/mm/yyyy] · **Sources:** career interview, CV, LinkedIn
 >
-> **Atenção:** contém dados pessoais e salariais. Fica só no teu computador (o `.gitignore` já o exclui do Git).
+> **Warning:** contains personal and salary data. It stays on your computer only (`.gitignore` already keeps it out of Git).
 >
-> **Legenda de evidência:** ✅ Comprovada pela experiência · 🎓 Formação · 📖 Conhecimento teórico · 👋 Contacto pontual · 🔧 A desenvolver
+> **Evidence legend:** ✅ Proven by experience · 🎓 Training · 📖 Theoretical knowledge · 👋 Brief contact · 🔧 To develop
 
-Este é um modelo. Copia-o para `profile/MASTER_PROFILE.md` e preenche-o com a ajuda do Claude (ver `profile/README.md`). Os agentes leem o ficheiro inteiro, por isso escreve só o que é verdade e consegues defender numa entrevista.
+This is a template. Copy it to `profile/MASTER_PROFILE.md` and fill it in with Claude's help (see `profile/README.md`). The agents read the whole file, so write only what is true and what you can defend in an interview.
 
 ---
 
-## 1. Resumo profissional
-[Quem és, em 4 ou 5 frases.]
+## 1. Professional summary
+[Who you are, in 4 or 5 sentences.]
 
-## 2. Situação atual e calendário
-[Estás empregado? Desde quando procuras? Há prazos?]
+## 2. Current situation and timeline
+[Are you employed? Since when have you been looking? Any deadlines?]
 
-## 3. Histórico de experiência
-### [Empresa] — [cidade] · [início] – [fim]
-[O que fazias no dia a dia, não só o que está no CV.]
+## 3. Work history
+### [Company] — [city] · [start] – [end]
+[What you did day to day, not only what is on your CV.]
 
-### Formação
-### Línguas
+### Education
+### Languages
 
-## 4. Métricas — versões defensáveis
-| Métrica | O que podes afirmar | O que não podes afirmar |
+## 4. Metrics — defensible versions
+| Metric | What you can claim | What you cannot claim |
 |---|---|---|
 
-## 5. Matriz de competências
+## 5. Skills matrix
 ### Hard skills
-| Competência | Nível | Evidência |
+| Skill | Level | Evidence |
 |---|---|---|
-| [Competência] | ✅ | [Onde e como a usaste] |
+| [Skill] | ✅ | [Where and how you used it] |
 
 ### Soft skills
-| Competência | Nível | Evidência |
+| Skill | Level | Evidence |
 |---|---|---|
 
-## 6. Avaliação de senioridade
-[Júnior, intermédio ou sénior, e porquê. Não contam só os anos.]
+## 6. Seniority assessment
+[Junior, mid or senior, and why. Years alone do not decide it.]
 
-## 7. Análise SWOT
-### Forças
-### Fraquezas
-### Oportunidades
-### Ameaças
-### Competências transferíveis
+## 7. SWOT analysis
+### Strengths
+### Weaknesses
+### Opportunities
+### Threats
+### Transferable skills
 
-## 8. Funções recomendadas
-Estes níveis são usados pelo A1 (`config/prefilter.toml`), pelo A3 e pelo A5. Se os mudares aqui, muda também as regras.
+## 8. Recommended roles
+These levels are used by A1 (`config/prefilter.toml`), A3 and A5. If you change them here, change the rules too.
 
-**Nível 1 — Correspondência elevada**
-- [Função]
+**Level 1 — Strong match**
+- [Role]
 
-**Nível 2 — Competitivo**
-- [Função]
+**Level 2 — Competitive**
+- [Role]
 
-**Nível 3 — Transição**
-- [Função]
+**Level 3 — Transition**
+- [Role]
 
-**Nível 4 — Alternativa**
-- [Função]
+**Level 4 — Alternative**
+- [Role]
 
-## 9. Lacunas de competências
-## 10. Plano de desenvolvimento
-## 11. Correções ao CV e ao LinkedIn
+## 9. Skill gaps
+## 10. Development plan
+## 11. Corrections to your CV and LinkedIn
 
-## 12. Histórias para entrevista (método STAR)
-### [Título da história]
-- **Situação:**
-- **Tarefa:**
-- **Ação:**
-- **Resultado:** [só números defensáveis, da secção 4]
+## 12. Interview stories (STAR method)
+### [Story title]
+- **Situation:**
+- **Task:**
+- **Action:**
+- **Result:** [only defensible numbers, from section 4]
 
-## 13. Critérios para pesquisa de emprego
+## 13. Job search criteria
 ```yaml
 target_roles:
   role_tier_1: []
   role_tier_2: []
   role_tier_3: []
   role_tier_4_alternative: []
-locations: []           # onde aceitas trabalho híbrido ou presencial
+locations: []           # where you accept hybrid or on-site work
 work_mode: [remote, hybrid, onsite]
 languages: []
 compensation_eur_gross_year:
-  minimum:              # também em config/ranking.toml
+  minimum:              # also in config/ranking.toml
   target_min:
   target_max:
 avoid: []
 ```
 
-## 14. Pendentes
-[O que ainda falta confirmar.]
+## 14. Open points
+[What still needs to be confirmed.]

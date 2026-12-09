@@ -1,22 +1,22 @@
 # app/
 
-App local em **Streamlit** (D-007). Lê e escreve a mesma base de dados dos agentes (`data/career.db`).
+Local app built with **Streamlit** (D-007). It reads and writes the same database as the agents (`data/career.db`).
 
-**Abrir:** duplo clique em `run_app.bat`, na pasta do projeto. A app abre no browser em http://localhost:8501. Mantém a janela preta aberta enquanto usas a app; para a fechares, fecha essa janela.
+**Open it:** double-click `run_app.bat` in the project folder. The app opens in the browser at http://localhost:8501. Keep the black window open while you use the app; to close the app, close that window.
 
-| Página | Para quê |
+| Page | What for |
 |---|---|
-| Shortlist | A shortlist de cada execução: categoria, pontuação, "vale a pena?", próximo passo, análise completa do A3 e marcação da candidatura |
-| Vagas | Todas as vagas, com filtros (estado, nível, texto). Clica numa linha para ver os detalhes, incluindo os motivos da triagem |
-| Candidaturas | Acompanhar as candidaturas: interessado, candidatei-me, em entrevistas, proposta, rejeitado ou desisti |
-| Entrevistas | Para cada candidatura: preparação, entrevista simulada e relatório da empresa |
-| Mercado | Áreas, tecnologias e salários nas vagas recolhidas, e pesquisa de um tema na web |
-| Importar vaga | Juntar uma vaga que encontraste sozinho (por exemplo, no LinkedIn). Vai sempre para o A3, à frente das outras |
-| Execuções | Histórico das execuções e botão **Correr pesquisa agora** (A1 → A3 → A2 → A4 → A5) |
+| Shortlist | The shortlist of each run: category, score, "worth applying?", next step, A3's full analysis and the application status |
+| Jobs | Every job, with filters (status, level, text). Click a row to see the details, including the pre-filter notes |
+| Applications | Track your applications: interested, applied, interviewing, offer, rejected or withdrew |
+| Interviews | For each application: preparation, mock interview and the company report |
+| Market | Areas, technologies and salaries in the jobs collected, and web research on a topic |
+| Import job | Add a job you found yourself (for example, on LinkedIn). It always goes to A3, ahead of the others |
+| Runs | History of the runs and the **Run search now** button (A1 → A3 → A2 → A4 → A5) |
 
-Ficheiros:
-- `streamlit_app.py`: as páginas;
-- `ui.py` e `style.css`: o aspeto (cartões, títulos, mensagens);
-- `static/`: a letra Inter, gratuita (licença em `InterLICENSE.txt`);
-- `../.streamlit/config.toml`: as cores, em modo claro e escuro;
-- `data.py`: as leituras e escritas na base de dados (testadas em `tests/test_app_data.py`).
+Files:
+- `streamlit_app.py`: the pages;
+- `ui.py` and `style.css`: the look (cards, headings, messages);
+- `static/`: the free Inter font (licence in `InterLICENSE.txt`);
+- `../.streamlit/config.toml`: the colours, in light and dark mode;
+- `data.py`: reads and writes to the database (tested in `tests/test_app_data.py`).

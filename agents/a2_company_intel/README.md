@@ -1,5 +1,5 @@
 # A2 — Company Intelligence
 
-Investiga cada empresa que tem uma vaga relevante: identificação, saúde e estabilidade, cultura e reputação, estratégia. Termina com uma avaliação final (pontos positivos, riscos, pontos a investigar na entrevista) e distingue sempre factos de opiniões e estimativas.
+Researches each company that has a relevant job: identification, health and stability, culture and reputation, strategy. It ends with an overall assessment (strengths, risks, points to find out in the interview) and always separates facts from opinions and estimates.
 
-Corre a seguir ao A3, só para as empresas que interessam (D-012). Detalhes em `docs/PROJECT_BRIEF.md`.
+It runs after A3, only for the companies that matter (D-012). Details in `docs/PROJECT_BRIEF.md`.

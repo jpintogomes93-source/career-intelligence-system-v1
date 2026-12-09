@@ -1,5 +1,5 @@
 # data/
 
-Base de dados local partilhada pelos agentes: vagas, empresas, análises, histórico de pesquisas e candidaturas.
+Local database shared by the agents: jobs, companies, analyses, search history and applications.
 
-⚠️ O conteúdo desta pasta (exceto este README) é ignorado pelo Git: são dados pessoais e gerados automaticamente.
+⚠️ Git ignores everything in this folder (except this README): it is personal data, created automatically.

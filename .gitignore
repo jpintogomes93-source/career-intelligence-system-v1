@@ -222,11 +222,11 @@ __marimo__/
 # =====================================================================
 # Career Intelligence System
 # =====================================================================
-# Segredos (já incluído acima, repetido aqui por clareza)
+# Secrets (already included above, repeated here for clarity)
 .env
 
-# Dados pessoais e gerados: o conteúdo é ignorado, mas o README.md de
-# cada pasta continua no Git para a estrutura ficar visível.
+# Personal and generated data: the contents are ignored, but each folder's
+# README.md stays in Git so the structure is visible.
 data/*
 !data/README.md
 logs/*
@@ -234,9 +234,9 @@ logs/*
 profile/raw/*
 !profile/raw/README.md
 
-# Ficheiros de autorização (Gmail API, D-010): nunca vão para o Git.
+# Authorisation files (Gmail API, D-010): never go to Git.
 secrets/*
 !secrets/README.md
 
-# O teu perfil tem dados pessoais e salariais: fica só no teu computador.
+# Your profile has personal and salary data: it stays on your computer only.
 profile/MASTER_PROFILE.md

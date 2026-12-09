@@ -4,7 +4,7 @@ Facts and assessments are kept apart (CLAUDE.md rule 4):
 - FACTS come only from the job ad (salary, work mode, languages, requirements).
   Anything the ad does not say is null / "unknown" - never guessed.
 - ASSESSMENTS are the LLM's judgement (score, gaps, difficulties, red flags).
-Free text is written in European Portuguese, for the user.
+Free text is written in English, for the user.
 """
 
 from typing import Literal

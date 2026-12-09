@@ -16,7 +16,7 @@ from agents.common.models import JobPosting, WorkMode
 NOW = "2026-11-23T12:00:00+00:00"
 
 FAKE_ANALYSIS = {
-    "summary": "Função de suporte com automação.",
+    "summary": "Support role with automation.",
     "facts": {"seniority": "mid", "work_mode": "remote", "location_requirements": None,
               "languages_required": ["English"], "salary_in_ad": None, "contract_type": None,
               "company_is_intermediary": "unknown"},
@@ -24,7 +24,7 @@ FAKE_ANALYSIS = {
     "ai_automation_component": "core",
     "requirements": [{"requirement": "Intercom", "mandatory": True, "status": "met",
                       "evidence": "6 anos com Intercom Fin"}],
-    "transferable_skills": ["Desenho de workflows"],
+    "transferable_skills": ["Workflow design"],
     "gaps": [],
     "expected_difficulties": [],
     "red_flags": [],

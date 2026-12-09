@@ -1,5 +1,5 @@
 # logs/
 
-Registos de cada execução do pipeline e dos agentes: o que correu, quando, e que erros ocorreram.
+Logs of each run of the pipeline and the agents: what ran, when, and what errors happened.
 
-⚠️ O conteúdo desta pasta (exceto este README) é ignorado pelo Git.
+⚠️ Git ignores everything in this folder (except this README).

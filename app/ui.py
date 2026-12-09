@@ -27,7 +27,7 @@ def card(key: str):
 def job_header(eyebrow: str, title: str, company: str, score: float) -> None:
     st.html(f'<div class="job"><div><div class="eyebrow">{escape(eyebrow)}</div><h3>{escape(title)}</h3>'
             f'<div class="company">{escape(company)}</div></div>'
-            f'<div class="ring" style="--score:{score:.0f}" title="Pontuação"><b>{score:.0f}</b></div></div>')
+            f'<div class="ring" style="--score:{score:.0f}" title="Score"><b>{score:.0f}</b></div></div>')
 
 
 def tiles(items: list[tuple[str, str]]) -> None:
