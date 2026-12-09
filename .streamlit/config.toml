@@ -1,0 +1,43 @@
+# Streamlit settings. The rest of the look is in app/style.css.
+
+[server]
+address = "localhost"        # only this computer can open the app (it has personal data)
+enableStaticServing = true   # serves the font in app/static/
+
+[browser]
+gatherUsageStats = false
+
+[client]
+toolbarMode = "minimal"      # hides the "Deploy" button
+
+[theme]
+font = "Inter, 'Segoe UI', sans-serif"
+headingFont = "Inter, 'Segoe UI', sans-serif"
+baseFontSize = 16
+headingFontWeights = 600
+baseRadius = "12px"
+buttonRadius = "full"
+linkUnderline = false
+showWidgetBorder = true
+
+[[theme.fontFaces]]
+family = "Inter"
+url = "app/static/InterVariable.woff2"
+weight = "100 900"
+style = "normal"
+
+[theme.light]
+primaryColor = "#0071e3"
+backgroundColor = "#f5f5f7"
+secondaryBackgroundColor = "#ffffff"
+textColor = "#1d1d1f"
+linkColor = "#0066cc"
+borderColor = "#d2d2d7"
+
+[theme.dark]
+primaryColor = "#2997ff"
+backgroundColor = "#000000"
+secondaryBackgroundColor = "#1d1d1f"
+textColor = "#f5f5f7"
+linkColor = "#2997ff"
+borderColor = "#424245"

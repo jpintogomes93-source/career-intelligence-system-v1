@@ -1,0 +1,24 @@
+# Target companies: careers pages that A1 follows directly (complement to the open search).
+# See docs/ARCHITECTURE.md, section 4.1.
+#
+# EXAMPLE: replace these with the companies you want to follow.
+#
+# Fields:
+#   name            Company name as shown to the user
+#   ats             Job board system: "greenhouse", "lever", "ashby", "smartrecruiters",
+#                   or "none" when no supported public API was found
+#   slug            The company's identifier on that system (it appears in the
+#                   company's careers page address, e.g. jobs.ashbyhq.com/<slug>)
+#   is_consultancy  true / false; leave it out when unknown (never guess)
+#   note            Free text
+
+[[company]]
+name = "Zapier"
+ats = "ashby"
+slug = "zapier"
+
+# A company with no supported public API: covered only by the open search
+# (ITJobs, remote boards) and by manual import.
+[[company]]
+name = "Example Company"
+ats = "none"

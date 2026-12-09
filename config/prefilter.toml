@@ -1,0 +1,150 @@
+# A1 pre-filter rules (code only, no LLM). See docs/ARCHITECTURE.md, section 4.1.
+#
+# Source: profile/MASTER_PROFILE.md, sections 8 and 13. If the profile changes,
+# update this file too.
+#
+# All patterns are regular expressions matched against the job title (or the
+# location / description), after it is put in lower case and accents are removed
+# ("Setúbal" -> "setubal"). \b means "word boundary": \bai\b matches "ai" but not "email".
+#
+# The filter is LOOSE on purpose: when in doubt the job goes through, and A3
+# does the real analysis.
+
+# ---------------------------------------------------------------- role levels
+# Checked in this order: exclude, level 1, level 2, level 3, support operations
+# rule, level 4. The first match wins.
+
+exclude_titles = [
+  '\bml engineer\b', '\bmachine learning engineer\b',
+  '\bdata engineer\b', '\bdata scientist\b',
+  # Software testing roles (code-centred). "Support QA" / "Quality Analyst" stay in:
+  # (the author's background includes QA of support conversations; adjust to yours).
+  '\bqa (engineer|automation)\b', '\b(test|testing) automation\b', '\bautomation (tester|test engineer)\b',
+  '\bsoftware tester\b',
+  # Code-centred. MASTER_PROFILE: level 3 only "after strengthening programming".
+  # When that happens, move this line back to level 3 (D-011).
+  '\bforward(ed)? deployed\b',
+]
+
+[role_tiers]
+1 = [
+  '\bconversational ai\b', '\bconversation(al)? design',
+  '\bchat ?bots?\b', '\bvoice ?bots?\b', '\bvirtual agents?\b',
+  '\bai agents? (manager|specialist|lead|trainer|designer|analyst|operations|ops)\b',
+  '\bai automation\b',
+  '\b(cx|support|customer support|customer service|customer experience) automation\b',
+]
+2 = [
+  '\bsolutions? (engineer|consultant)\b', '\b(ai|ia) consultant\b', '\bconsultor(a)? (de )?(ai|ia)\b',
+  '\bimplementation (specialist|consultant|manager|engineer|lead)\b',
+  '\bai product owner\b', '\bproduct owner\b.*\b(ai|cx|support|automation)\b',
+  '\btechnical account manager\b',
+]
+3 = [
+  '\bai\b.*\bproduct manager\b', '\bproduct manager\b.*\bai\b',
+]
+4 = [
+  '\bcustomer (support|service)\b', '\btechnical support\b', '\bapplications? support\b',
+  '\btier (2|ii)\b', '\bsupport (engineer|specialist|analyst)\b',
+  # Portuguese titles
+  '\bsuporte (tecnico|aplicacional|ao cliente)\b', '\bapoio ao cliente\b',
+  '\b(especialista|tecnico|tecnica) de suporte\b',
+]
+
+# Languages the profile does not cover (MASTER_PROFILE languages: pt, en, es).
+# A job whose TITLE names one of these is filtered out: it almost always means
+# the language is required ("Danish speaking Customer Service").
+[languages]
+not_spoken_in_title = '\b(german|danish|dutch|french|italian|swedish|norwegian|finnish|polish|czech|basque|euskera|galician|kinyarwanda|japanese|korean|chinese|mandarin|cantonese|turkish|greek|hungarian|romanian|hebrew|arabic|russian|ukrainian|hindi|thai|vietnamese|indonesian)\b'
+
+# Generic titles ("Solutions Engineer", "Implementation Manager"...) exist in every
+# industry. They only keep their level if the AD mentions at least `min_terms`
+# different AI / CX / support terms; otherwise they are treated as "no level".
+# (Added 2026-11-23: 10 such jobs scored 5-30/100 in A3 and used a lot of the usage limit.)
+[context_required]
+titles = [
+  '\bsolutions? (engineer|consultant)\b',
+  '\bimplementation (specialist|consultant|manager|engineer|lead)\b',
+  '\btechnical account manager\b', '\bproduct owner\b',
+]
+terms = [
+  '\bconversational ai\b', '\bai agents?\b', '\bchat ?bots?\b', '\bvirtual agents?\b', '\bllms?\b',
+  '\bgenerative ai\b', '\bgenai\b', '\bcustomer (support|service|experience)\b', '\bcx\b',
+  '\bcontact cent(er|re)s?\b', '\bhelp ?desk\b', '\bzendesk\b', '\bintercom\b', '\bfreshdesk\b',
+  '\bservice cloud\b', '\bticketing\b', '\bsupport (team|operations|automation)\b',
+  '\bworkflow automation\b', '\bprompt',
+]
+min_terms = 2
+
+# Support / CS / CX operations: level 1 if the role includes automation or AI,
+# level 4 if it is only support operations (MASTER_PROFILE classification_rules).
+[support_operations]
+title = '\b(support|cs|cx|customer support|customer success|customer service|customer experience|customer care) op(s|erations)\b'
+# Level 1 if the TITLE has one of these words...
+title_ai_words = '\b(ai|automation|digital|bots?|chatbots?)\b'
+# ...or the DESCRIPTION has at least this many different AI/automation terms (see ai_terms).
+min_ai_terms_in_description = 2
+
+# ------------------------------------------------------------------- keywords
+[keywords]
+# MASTER_PROFILE "keywords". Each different one found in the title or description
+# adds points.
+profile = [
+  '\bconversational ai\b', '\bai agents?\b', '\bchat ?bots?\b', '\bintercom\b',
+  '\bzendesk ai\b', '\bllms?\b', '\bautomation\b', '\bzapier\b', '\bn8n\b',
+  '\bworkflow automation\b', '\bcustomer support automation\b', '\bcx\b',
+  '\bprompt engineering\b', '\btechnical support\b', '\bsaas support\b', '\bapi support\b',
+]
+# Terms that show a role really involves AI or automation (bare "ai" is too common).
+ai_terms = [
+  '\bconversational ai\b', '\bai agents?\b', '\bchat ?bots?\b', '\bllms?\b',
+  '\bautomation\b', '\bzapier\b', '\bn8n\b', '\bprompt', '\bgenerative ai\b', '\bgenai\b',
+  '\bartificial intelligence\b', '\bintercom fin\b', '\bmachine learning\b',
+]
+# A job WITHOUT a role level still passes if its title has one of these words
+# and the text has at least `min_hits_for_unclassified` profile keywords...
+unclassified_title_words = '\b(ai|ia|automation|automacao|chatbots?|llms?|genai|conversational)\b'
+min_hits_for_unclassified = 2
+# Jobs WITHOUT the ad text (LinkedIn alerts) have no keywords to count: one of these
+# words in the title is enough. A3 does not analyse them until the text is added.
+no_ad_text_title_words = '\b(ai|ia|automation|automacao|agentic|agentforce|conversational|chatbots?|genai|zendesk|intercom|support systems)\b'
+# ...unless the title is a coding or testing role (MASTER_PROFILE: "not yet prepared"
+# for code-centred roles). Jobs that DO match a level are not affected by this.
+unclassified_blocked_titles = '\b(developer|engineer|engineering|architect|programmer|scientist|researcher|qa|test|tester|testing|quality assurance|desenvolvedor|programador|engenheiro|engenheira)\b'
+
+# ------------------------------------------------------------------- location
+[location]
+# Hybrid / on-site: only Lisbon and surroundings (down to Setúbal).
+lisbon_area = '\b(lisboa|lisbon|setubal|almada|seixal|barreiro|moita|montijo|alcochete|palmela|sesimbra|oeiras|cascais|sintra|amadora|odivelas|loures|vila franca de xira|carnaxide|porto salvo|paco de arcos|moscavide|albarraque|alges|queluz|carcavelos|linda a velha|alfragide|sacavem)\b'
+# Remote: accepted if the location mentions one of these...
+remote_accepted = '\b(portugal|europe|european|emea|eu|cet|cest|wet|gmt|global|worldwide|anywhere|lisboa|lisbon|including portugal)\b'
+# ...rejected if it only mentions these (and none of the accepted ones).
+remote_rejected = '\b(usa|us|u s|united states|north america|namer|americas|canada|latam|latin america|brazil|mexico|philippines|apac|asia|india|australia)\b'
+
+# -------------------------------------------------------------------- scoring
+[score]
+role_tier = { 1 = 40, 2 = 30, 3 = 20, 4 = 10 }
+per_keyword = 3
+max_keyword_points = 24
+work_mode = { remote = 20, hybrid = 12, onsite = 4, unknown = 6 }
+# MASTER_PROFILE seniority: mid / senior; junior only with clear progression.
+junior_words = '\b(junior|jr|intern|internship|estagio|estagiario|trainee|graduate)\b'
+junior_penalty = 10
+
+# ------------------------------------------------------------- consultancies
+[consultancies]
+# Companies known to be consultancies / outsourcing / IT staffing.
+# Jobs from them are kept, only flagged (MASTER_PROFILE: "always flagged").
+# Add names here as you find them. Target companies with is_consultancy = true
+# (config/target_companies.toml) are added automatically.
+known = [
+  "Accenture", "agap2IT", "Altran", "Capgemini", "Celfocus", "Deloitte", "Devoteam",
+  "Integer Consulting", "KWAN", "Mind Source", "NTT DATA",
+]
+# Phrases in the job ad that show the job is for a client of the company.
+# Only clear phrases: a doubtful case must stay "unknown" (never guess).
+client_phrases = [
+  '\bour client\b', '\bfor a client\b', '\bfor one of our clients\b', '\bon behalf of our client\b',
+  '\bnosso cliente\b', '\bpara (um|o nosso) cliente\b', '\bnum cliente\b', '\bpara um dos nossos clientes\b',
+  '\bit staffing\b', '\bstaffing (company|agency|firm)\b', '\brecruitment (agency|company|firm)\b',
+]

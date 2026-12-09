@@ -1,0 +1,13 @@
+# Python dependencies for the Career Intelligence System.
+# Install with:  .venv\Scripts\python.exe -m pip install -r requirements.txt
+# Versions are pinned so the project behaves the same on any machine.
+
+httpx==0.28.1          # HTTP requests to job board APIs (A1)
+pydantic==2.14.4       # Data models and validation shared by all agents
+python-dotenv==1.2.4   # Loads secrets from the .env file
+pytest==9.2.0          # Automated tests
+streamlit==1.67.0      # Local app (D-007)
+pandas==3.1.1          # Tables in the app (and A4 later)
+google-api-python-client==2.202.0  # Gmail API: LinkedIn alerts in Gmail (D-010)
+google-auth-oauthlib==1.5.0        # One-time Gmail authorisation in the browser (D-010)
+tzdata==2026.6       # Time zone data (Windows has none built in); used to read ITJobs dates

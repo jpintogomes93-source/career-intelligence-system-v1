@@ -1,0 +1,56 @@
+# A5 ranking rules (code, not LLM). See docs/ARCHITECTURE.md, section 4.5.
+#
+# final_score (0-100) = sum of (component score x weight). The weights must add up to 1.
+# Each component is scored 0-100 from A3's analysis and the database.
+# The LLM never changes the order: it only writes the explanation.
+
+[weights]
+compatibility = 0.40   # A3 compatibility_score
+strategic     = 0.20   # profile level (section 8) + how central AI/automation is
+seniority     = 0.10   # profile: mid / senior
+salary        = 0.10   # vs. target_min / target_max / minimum (unknown = neutral)
+work_mode     = 0.10   # profile: remote > hybrid > on-site
+company       = 0.05   # A2 stability; consultancies a little lower
+risk          = 0.05   # fewer red flags = better
+
+[strategic]
+# Points for the MASTER_PROFILE level A3 assigned ("none" = no level).
+level = { 1 = 100, 2 = 85, 3 = 70, 4 = 35, none = 20 }
+# Points for A3's "ai_automation_component".
+ai_component = { core = 100, partial = 65, unclear = 50, none = 20 }
+level_share = 0.6      # strategic = 60% level + 40% AI component
+
+[seniority]
+points = { mid = 100, senior = 100, lead = 60, junior = 50, unknown = 70 }
+
+[salary]
+# EXAMPLE VALUES: put your own (annual gross EUR), from your MASTER_PROFILE.
+target_min = 35000
+target_max = 45000
+minimum = 28000
+# Points depending on the TOP of the salary range in the ad (annual gross EUR).
+points = { at_or_above_target_max = 100, at_or_above_target_min = 85, at_or_above_minimum = 55, below_minimum = 10, unknown = 50 }
+
+[work_mode]
+points = { remote = 100, hybrid = 80, onsite = 40, unknown = 60 }
+
+[company]
+points = { not_consultancy = 75, unknown = 70, consultancy = 55 }
+# Added to the points above when A2 has researched the company.
+stability_adjustment = { good = 20, mixed = 0, concerning = -35, unknown = 0 }
+
+[risk]
+points_lost_per_red_flag = 8
+minimum = 40
+
+# ---------------------------------------------------------------- categories
+# Brief: A = excellent match, B = interesting and realistic, C = transition.
+# Transition roles (level 3) have a lower minimum, so they are not easily dropped (D-011).
+[categories]
+a_min_compatibility = 75          # and level 1 or 2
+b_min_compatibility = 50          # any level except 3
+c_min_compatibility = 40          # level 3 (transition)
+# Jobs below these minimums stay out of the shortlist
+# (they remain in the database with their A3 analysis).
+max_shortlist = 20
+only_jobs_seen_in_last_days = 30  # ignore jobs that disappeared from the sources

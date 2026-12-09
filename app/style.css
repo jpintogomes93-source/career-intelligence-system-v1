@@ -1,0 +1,87 @@
+/* Look of the app. Theme colours and font are in .streamlit/config.toml.
+   light-dark(a, b): "a" in light mode, "b" in dark mode. */
+
+.stApp {
+  --card: light-dark(#ffffff, #1d1d1f);
+  --soft: light-dark(#f5f5f7, #2c2c2e);
+  --muted: light-dark(#6e6e73, #a1a1a6);
+  --line: light-dark(#d2d2d7, #424245);
+  --blue: light-dark(#0071e3, #2997ff);
+  --orange: light-dark(#b64400, #ff9f0a);
+  letter-spacing: -0.011em;
+}
+
+/* ------------------------------------------------------------- page frame */
+[data-testid="stMainBlockContainer"] { max-width: 1080px; padding: 7rem 1.5rem 6rem; }
+[data-testid="stHeader"] {
+  background: light-dark(rgba(245, 245, 247, .8), rgba(0, 0, 0, .75));
+  backdrop-filter: saturate(180%) blur(20px);
+  border-bottom: 1px solid light-dark(rgba(0, 0, 0, .08), rgba(255, 255, 255, .12));
+}
+
+/* -------------------------------------------------------------- headlines */
+.hero { text-align: center; padding: 0 0 1.5rem; }
+.hero h1 { font-size: clamp(2.5rem, 6vw, 4rem); font-weight: 600; line-height: 1.07; letter-spacing: -0.03em; margin: 0; padding: 0; }
+.hero p { font-size: 1.3rem; line-height: 1.4; color: var(--muted); margin: .8rem auto 0; max-width: 40rem; }
+.stApp h2, .stApp h3 { letter-spacing: -0.02em; }
+[class*="st-key-card-"] [data-testid="stHeading"] h3 { padding-top: 0; }
+
+/* ------------------------------------------------------------------ cards */
+[class*="st-key-card-"], [data-testid="stForm"] {
+  background: var(--card); border: 0; border-radius: 28px; padding: 2rem;
+}
+/* a form inside a card does not need a second card */
+[class*="st-key-card-"] [data-testid="stForm"] { padding: 1rem 0 0; border-radius: 0; }
+
+.job { display: flex; justify-content: space-between; align-items: center; gap: 1.5rem; }
+.job .eyebrow { color: var(--orange); font-size: .9rem; font-weight: 600; }
+.job h3 { font-size: 1.75rem; font-weight: 600; line-height: 1.15; margin: .2rem 0; padding: 0; }
+.job .company { color: var(--muted); font-size: 1.1rem; }
+.ring {
+  flex: none; width: 84px; height: 84px; border-radius: 50%; display: grid; place-items: center;
+  background: radial-gradient(closest-side, var(--card) 84%, transparent 86%),
+              conic-gradient(var(--blue) calc(var(--score) * 1%), var(--soft) 0);
+}
+.ring b { font-size: 1.6rem; font-weight: 600; letter-spacing: -0.03em; }
+
+/* ---------------------------------------------------------- number tiles */
+.tiles { display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 1rem; }
+.tile { background: var(--card); border-radius: 22px; padding: 1.4rem 1rem; text-align: center; }
+.tile b { display: block; font-size: 2.4rem; font-weight: 600; line-height: 1.1; letter-spacing: -0.03em; }
+.tile span { color: var(--muted); font-size: .9rem; }
+
+/* -------------------------------------------------------- highlighted text */
+.statement { font-size: clamp(1.4rem, 3vw, 2rem); font-weight: 600; line-height: 1.25; letter-spacing: -0.02em; text-align: center; padding: 1.5rem 0; max-width: 46rem; margin: auto; }
+.note { background: var(--card); border-radius: 18px; padding: 1rem 1.4rem; color: var(--muted); text-align: center; }
+
+/* ---------------------------------------------- mock interview: messages */
+.bubble { max-width: 78%; width: fit-content; padding: .8rem 1.15rem; border-radius: 22px; line-height: 1.45; white-space: pre-wrap; }
+.bubble.them { background: light-dark(#e9e9eb, #2c2c2e); border-bottom-left-radius: 6px; }
+.bubble.me { background: #0071e3; color: #ffffff; margin-left: auto; border-bottom-right-radius: 6px; }
+
+/* ------------------------------------------------- lists that open (FAQ) */
+[data-testid="stExpander"] details { border: 0; border-top: 1px solid var(--line); border-radius: 0; background: transparent; }
+[data-testid="stExpander"] summary { padding: 1rem .25rem; font-weight: 500; background: transparent; }
+[data-testid="stExpander"] summary p { font-size: 1rem; }
+[class*="st-key-card-"] [data-testid="stExpander"] { margin-bottom: -1rem; }
+[class*="st-key-card-"] > :first-child [data-testid="stExpander"] details { border-top: 0; }
+[data-testid="stExpander"] summary:hover { color: var(--blue); background: transparent; }
+
+/* --------------------------------------------------------------- controls */
+[data-testid="stTabs"] [role="tablist"] { justify-content: center; gap: 2rem; }
+[data-testid="stTabs"] [role="tab"] p { font-size: 1.05rem; }
+.stApp button[kind^="primary"] { padding-inline: 1.4rem; background: #0071e3; border-color: #0071e3; color: #ffffff; }
+.stApp button[kind^="primary"]:hover { background: #0077ed; }
+.stApp button[kind^="primary"]:disabled { opacity: .4; }
+.stApp a { text-underline-offset: 3px; }
+
+@media (max-width: 640px) {
+  [data-testid="stMainBlockContainer"] { padding: 5rem 1rem 4rem; }
+  [class*="st-key-card-"], [data-testid="stForm"] { padding: 1.3rem; border-radius: 22px; }
+  .job h3 { font-size: 1.35rem; }
+  .ring { width: 64px; height: 64px; }
+}
+
+/* ---------------------------------------------------- menu at the top */
+[data-testid="stTopNav"] { justify-content: center; }
+[data-testid="stTopNavLink"][aria-current="page"], [data-testid="stTopNavLink"]:hover { background: transparent; color: var(--blue); }
